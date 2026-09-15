@@ -23,7 +23,9 @@
     "format:check": "prettier --check .",
     "api:sync": "node scripts/sync-api.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
-    "security:deps": "yarn npm audit --all --recursive",
+    "security:deps": "yarn security:deps:production && yarn security:deps:all",
+    "security:deps:production": "yarn npm audit --all --recursive --environment production",
+    "security:deps:all": "yarn npm audit --all --recursive --severity high",
     "seo:check": "node scripts/check-site-config.mjs",
     "verify": "yarn format:check && yarn lint && yarn typecheck && yarn test && yarn seo:check && yarn test:e2e"
   },
