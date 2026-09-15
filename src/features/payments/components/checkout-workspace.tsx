@@ -1,25 +1,31 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { Copy, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Copy } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Selection } from "@/components/ui/selection";
+import { toast } from "@/components/ui/toast";
 import { config } from "@/config/config";
 import { featureConfig } from "@/config/features";
-import {
-  createBillingPortal,
-  createCheckout,
-  getPayment,
-  listPlans,
-} from "@/features/payments/api";
+import { createCheckout, listPlans } from "@/features/payments/api";
 import type { CheckoutResult } from "@/features/payments/types";
+import { useAuthoritativePayment } from "@/features/payments/use-authoritative-payment";
 import { errorMessage } from "@/lib/api/errors";
 import { trackEvent } from "@/lib/analytics/events";
-import { isTrustedApiAssetUrl, isTrustedBillingUrl } from "@/lib/security/urls";
+import { replaceDocument } from "@/lib/navigation/document-navigation";
+import { isTrustedApiAssetUrl, safeInternalPath } from "@/lib/security/urls";
 
-export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | undefined }) {
+export function CheckoutWorkspace({
+  initialPlanId,
+  initialPaymentId,
+  successRedirect = "/dashboard?payment=success",
+}: {
+  initialPlanId?: string | undefined;
+  initialPaymentId?: string | undefined;
+  successRedirect?: string | undefined;
+}) {
   const plans = useQuery({ queryKey: ["billing", "plans"], queryFn: listPlans });
   const [planId, setPlanId] = useState(initialPlanId ?? "");
   const [checkout, setCheckout] = useState<CheckoutResult | null>(null);
@@ -27,6 +33,7 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
   const [error, setError] = useState<string | null>(null);
 
   const selectedPlanId = planId || plans.data?.find((plan) => plan.available)?.id || "";
+  const selectedPlan = plans.data?.find((plan) => plan.id === selectedPlanId);
 
   async function start(provider: "paddle" | "pay2s") {
     if (!selectedPlanId) return;
@@ -35,6 +42,9 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
     try {
       const result = await createCheckout(selectedPlanId, provider);
       setCheckout(result);
+      const url = new URL(window.location.href);
+      url.searchParams.set("paymentId", result.paymentId);
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}`);
       trackEvent("checkout_started", { provider, planId: selectedPlanId });
       if (result.provider === "paddle") {
         const token = config.payments.paddleClientToken;
@@ -73,6 +83,9 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
           onChange={(value) => {
             setPlanId(value ?? "");
             setCheckout(null);
+            const url = new URL(window.location.href);
+            url.searchParams.delete("paymentId");
+            window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}`);
           }}
         />
         {plans.isError ? (
@@ -82,7 +95,7 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
         ) : null}
 
         <div className="mt-7 grid gap-3">
-          {featureConfig.payments.pay2s ? (
+          {featureConfig.payments.pay2s && selectedPlan?.provider === "pay2s" ? (
             <Button
               type="button"
               onClick={() => void start("pay2s")}
@@ -93,7 +106,7 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
               Pay with Pay2S
             </Button>
           ) : null}
-          {featureConfig.payments.paddle ? (
+          {featureConfig.payments.paddle && selectedPlan?.provider === "paddle" ? (
             <Button
               type="button"
               variant="secondary"
@@ -105,7 +118,6 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
               Pay with Paddle
             </Button>
           ) : null}
-          <BillingPortalButton />
         </div>
         {error ? (
           <p className="bg-danger/10 text-danger mt-4 rounded-md p-3 text-sm" role="alert">
@@ -116,9 +128,23 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
 
       <section aria-live="polite">
         {checkout?.provider === "pay2s" ? (
-          <Pay2sPanel checkout={checkout} />
+          <Pay2sPanel checkout={checkout} successRedirect={successRedirect} />
         ) : checkout?.provider === "paddle" ? (
-          <PaymentStatusPanel paymentId={checkout.paymentId} provider="paddle" />
+          <PaymentStatusPanel
+            paymentId={checkout.paymentId}
+            provider="paddle"
+            successRedirect={successRedirect}
+          />
+        ) : initialPaymentId ? (
+          <div className="border-line bg-surface rounded-lg border p-5">
+            <h2 className="text-lg font-semibold">Recovering payment</h2>
+            <p className="text-muted mt-1 text-sm">
+              Checking the payment directly with the server.
+            </p>
+            <div className="mt-6">
+              <PaymentStatusPanel paymentId={initialPaymentId} successRedirect={successRedirect} />
+            </div>
+          </div>
         ) : (
           <div className="border-line-strong text-muted grid min-h-64 place-items-center rounded-lg border border-dashed p-8 text-center text-sm">
             Choose a server plan and payment provider. Prices and checkout state are never created
@@ -130,7 +156,13 @@ export function CheckoutWorkspace({ initialPlanId }: { initialPlanId?: string | 
   );
 }
 
-function Pay2sPanel({ checkout }: { checkout: Extract<CheckoutResult, { provider: "pay2s" }> }) {
+function Pay2sPanel({
+  checkout,
+  successRedirect,
+}: {
+  checkout: Extract<CheckoutResult, { provider: "pay2s" }>;
+  successRedirect: string;
+}) {
   const amount = new Intl.NumberFormat(undefined, {
     style: "currency",
     currency: checkout.currency,
@@ -184,7 +216,11 @@ function Pay2sPanel({ checkout }: { checkout: Extract<CheckoutResult, { provider
         Copy transfer code
       </Button>
       <div className="mt-6">
-        <PaymentStatusPanel paymentId={checkout.paymentId} provider="pay2s" />
+        <PaymentStatusPanel
+          paymentId={checkout.paymentId}
+          provider="pay2s"
+          successRedirect={successRedirect}
+        />
       </div>
     </div>
   );
@@ -193,34 +229,61 @@ function Pay2sPanel({ checkout }: { checkout: Extract<CheckoutResult, { provider
 function PaymentStatusPanel({
   paymentId,
   provider,
+  successRedirect,
 }: {
   paymentId: string;
-  provider: "paddle" | "pay2s";
+  provider?: "paddle" | "pay2s";
+  successRedirect: string;
 }) {
-  const payment = useQuery({
-    queryKey: ["payment", paymentId],
-    queryFn: () => getPayment(paymentId),
-    refetchInterval: (query) => {
-      const status = query.state.data?.status;
-      if (status && status !== "pending") return false;
-      return typeof document === "undefined" || document.visibilityState === "visible"
-        ? 3_000
-        : false;
-    },
-    refetchIntervalInBackground: false,
-  });
+  const queryClient = useQueryClient();
+  const completed = useRef(false);
+  const { payment, realtimeState, confirmationSource } = useAuthoritativePayment(paymentId);
   const status = payment.data?.status ?? "pending";
   const tone = status === "succeeded" ? "success" : status === "pending" ? "warning" : "danger";
+  const resolvedProvider = payment.data?.provider ?? provider;
+
+  useEffect(() => {
+    if (status !== "succeeded" || completed.current) return;
+    completed.current = true;
+    void Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["entitlements"] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+      queryClient.invalidateQueries({ queryKey: ["auth", "session"] }),
+    ]);
+    toast.success({
+      id: `payment-${paymentId}`,
+      title: "Payment confirmed",
+      description: "The server confirmed your payment. Redirecting…",
+    });
+    if (resolvedProvider) {
+      trackEvent("payment_confirmed", {
+        provider: resolvedProvider,
+        confirmation: confirmationSource ?? "server",
+      });
+    }
+    const timer = window.setTimeout(
+      () => replaceDocument(safeInternalPath(successRedirect)),
+      1_500,
+    );
+    return () => window.clearTimeout(timer);
+  }, [confirmationSource, paymentId, queryClient, resolvedProvider, status, successRedirect]);
+
   return (
     <div className="border-line flex flex-wrap items-center justify-between gap-3 border-t pt-4">
       <div>
         <p className="text-sm font-semibold">Server payment status</p>
         <p className="text-muted mt-1 text-xs">
-          A browser redirect or Paddle event does not confirm payment.
+          {status === "pending"
+            ? realtimeState === "connected"
+              ? "Listening for confirmation; REST polling remains the recovery path."
+              : "Realtime is unavailable; confirmation continues through REST polling."
+            : status === "succeeded"
+              ? `Confirmed by the server${confirmationSource ? ` after ${confirmationSource}` : ""}.`
+              : "The server returned a terminal payment state."}
         </p>
       </div>
       <Badge tone={tone}>
-        {provider} / {status}
+        {resolvedProvider ?? "payment"} / {status}
       </Badge>
       {payment.isError ? (
         <p className="text-danger w-full text-sm" role="alert">
@@ -228,33 +291,5 @@ function PaymentStatusPanel({
         </p>
       ) : null}
     </div>
-  );
-}
-
-function BillingPortalButton() {
-  const [error, setError] = useState<string | null>(null);
-  async function openPortal() {
-    setError(null);
-    try {
-      const url = await createBillingPortal();
-      if (!isTrustedBillingUrl(url))
-        throw new Error("The server returned an untrusted billing address.");
-      window.location.assign(url);
-    } catch (caught) {
-      setError(errorMessage(caught));
-    }
-  }
-  return (
-    <>
-      <Button type="button" variant="quiet" onClick={() => void openPortal()}>
-        <ExternalLink aria-hidden="true" />
-        Manage existing billing
-      </Button>
-      {error ? (
-        <p className="text-danger text-sm" role="alert">
-          {error}
-        </p>
-      ) : null}
-    </>
   );
 }

@@ -13,7 +13,7 @@ import { errorMessage, unwrapApiResult } from "@/lib/api/errors";
 import { trackEvent } from "@/lib/analytics/events";
 
 const schema = z
-  .object({ password: z.string().min(8, "Use at least 8 characters."), confirmation: z.string() })
+  .object({ password: z.string().min(12, "Use at least 12 characters."), confirmation: z.string() })
   .refine((value) => value.password === value.confirmation, {
     path: ["confirmation"],
     message: "Passwords do not match.",

@@ -70,7 +70,7 @@ export function ForgotPasswordForm() {
           {...register("email")}
         />
       </Field>
-      <TurnstileField action="forgot-password" onTokenChange={onTurnstileToken} />
+      <TurnstileField action="forgot_password" onTokenChange={onTurnstileToken} />
       {formError ? (
         <p className="bg-danger/10 text-danger rounded-md p-3 text-sm" role="alert">
           {formError}

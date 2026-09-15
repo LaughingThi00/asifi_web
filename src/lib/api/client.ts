@@ -55,7 +55,7 @@ const csrfMiddleware: Middleware = {
     return request;
   },
   onResponse({ response }) {
-    if (response.status === 401) clearCsrfToken();
+    if (response.status === 401 || response.status === 403) clearCsrfToken();
     return response;
   },
 };

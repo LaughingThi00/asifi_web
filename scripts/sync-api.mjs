@@ -39,6 +39,21 @@ if (!schema || typeof schema !== "object" || !("openapi" in schema)) {
   throw new Error("The input is not an OpenAPI document.");
 }
 
+const basePath = option("--base-path") ?? process.env.OPENAPI_BASE_PATH ?? "/api/v1";
+if (basePath && basePath !== "/") {
+  const normalizedBasePath = `/${basePath.replace(/^\/+|\/+$/g, "")}`;
+  const paths = schema.paths ?? {};
+  schema.paths = Object.fromEntries(
+    Object.entries(paths).map(([path, operation]) => {
+      if (path === normalizedBasePath) return ["/", operation];
+      if (path.startsWith(`${normalizedBasePath}/`)) {
+        return [path.slice(normalizedBasePath.length), operation];
+      }
+      return [path, operation];
+    }),
+  );
+}
+
 const outputPath = resolve(process.cwd(), "src/lib/api/generated/schema.ts");
 const ast = await openapiTS(schema, {
   alphabetize: true,

@@ -18,7 +18,7 @@ import { replaceDocument } from "@/lib/navigation/document-navigation";
 const schema = z.object({
   name: z.string().trim().min(2, "Enter your name."),
   email: z.email("Enter a valid email address."),
-  password: z.string().min(8, "Use at least 8 characters."),
+  password: z.string().min(12, "Use at least 12 characters."),
   acceptTerms: z.literal(true, { error: "Accept the terms to create an account." }),
 });
 type FormValues = z.infer<typeof schema>;
@@ -79,7 +79,7 @@ export function SignupForm() {
         id="password"
         label="Password"
         required
-        hint="Use at least 8 characters."
+        hint="Use at least 12 characters."
         error={errors.password?.message}
       >
         <Input

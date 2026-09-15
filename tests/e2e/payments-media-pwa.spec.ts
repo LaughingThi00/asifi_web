@@ -12,9 +12,7 @@ test("starts a Pay2S checkout and keeps access tied to server payment status", a
   await expect(page.getByRole("heading", { name: "Bank transfer" })).toBeVisible();
   await expect(page.getByText("E2E-TRANSFER")).toBeVisible();
   await expect(page.getByText("pay2s / pending")).toBeVisible();
-  await expect(
-    page.getByText("A browser redirect or Paddle event does not confirm payment."),
-  ).toBeVisible();
+  await expect(page.getByText(/REST polling/)).toBeVisible();
 });
 
 test("uploads, replaces, and deletes media through application endpoints", async ({ page }) => {

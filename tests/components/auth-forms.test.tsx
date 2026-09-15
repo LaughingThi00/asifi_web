@@ -87,7 +87,7 @@ describe("authentication forms", () => {
 
     await user.type(screen.getByLabelText(/^Name/), "Test Member");
     await user.type(screen.getByLabelText(/^Email/), "member@example.com");
-    await user.type(screen.getByLabelText(/^Password/), "password123");
+    await user.type(screen.getByLabelText(/^Password/), "password1234");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
     expect(await screen.findByText("Accept the terms to create an account.")).toHaveAttribute(
@@ -105,7 +105,7 @@ describe("authentication forms", () => {
           acceptTerms: true,
           email: "member@example.com",
           name: "Test Member",
-          password: "password123",
+          password: "password1234",
         },
       });
     });

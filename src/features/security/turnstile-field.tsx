@@ -30,7 +30,7 @@ declare global {
 }
 
 type TurnstileFieldProps = {
-  action: "signup" | "login" | "forgot-password" | "contact" | "anonymous-sensitive";
+  action: "signup" | "login" | "forgot_password" | "contact" | "anonymous_sensitive";
   onTokenChange: (token: string | null) => void;
 };
 

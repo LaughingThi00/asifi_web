@@ -27,7 +27,7 @@ test("creates an account after explicit terms acceptance", async ({ page }) => {
   await waitForHydration(page);
   await page.getByLabel("Name").fill("New Member");
   await page.getByLabel("Email").fill("new-member@example.com");
-  await page.getByLabel("Password").fill("password123");
+  await page.getByLabel("Password").fill("password1234");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Create account" }).click();
 

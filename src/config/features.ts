@@ -8,7 +8,7 @@ export const featureConfig = Object.freeze({
   authentication: true,
   emailVerification: true,
   oauth: Object.freeze({
-    google: false,
+    google: config.oauth.googleEnabled,
     facebook: false,
     apple: false,
   }),

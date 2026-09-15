@@ -24,6 +24,7 @@ const publicEnvironmentSchema = z
     apiUrl: z.url().default("http://127.0.0.1:4000/api/v1"),
     turnstileEnabled: booleanString,
     turnstileSiteKey: optionalString,
+    googleLoginEnabled: booleanString,
     paddleClientToken: optionalString,
     paddleEnvironment: z.enum(["sandbox", "production"]).default("sandbox"),
     googleSiteVerification: optionalString,
@@ -65,6 +66,7 @@ const parsed = publicEnvironmentSchema.safeParse({
   apiUrl: process.env.NEXT_PUBLIC_API_URL,
   turnstileEnabled: process.env.NEXT_PUBLIC_TURNSTILE_ENABLED,
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  googleLoginEnabled: process.env.NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED,
   paddleClientToken: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
   paddleEnvironment: process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT,
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -87,10 +89,14 @@ export const config = Object.freeze({
   }),
   api: Object.freeze({
     url: parsed.data.apiUrl.replace(/\/$/, ""),
+    origin: new URL(parsed.data.apiUrl).origin,
   }),
   security: Object.freeze({
     turnstileEnabled: parsed.data.turnstileEnabled,
     turnstileSiteKey: parsed.data.turnstileSiteKey,
+  }),
+  oauth: Object.freeze({
+    googleEnabled: parsed.data.googleLoginEnabled,
   }),
   payments: Object.freeze({
     paddleClientToken: parsed.data.paddleClientToken,

@@ -17,12 +17,14 @@
 | `APP_ENV`                              | Server build/runtime | Always                            | Non-public deployment environment                           |
 | `OPENAPI_SCHEMA_URL`                   | Tooling/server       | Remote API sync                   | NestJS OpenAPI document URL                                 |
 | `OPENAPI_SCHEMA_FILE`                  | Tooling/server       | Local API sync                    | Local schema path, used instead of URL                      |
+| `OPENAPI_BASE_PATH`                    | Tooling/server       | API contract sync                 | Prefix stripped from NestJS paths; normally `/api/v1`       |
 | `SENTRY_AUTH_TOKEN`                    | CI/tooling secret    | Private source-map upload enabled | Monitoring upload credential, never exposed to browser code |
 | `NEXT_PUBLIC_APP_URL`                  | Browser              | Always                            | Canonical public web origin                                 |
 | `NEXT_PUBLIC_API_URL`                  | Browser              | Always                            | Public application API origin or same-origin base           |
 | `NEXT_PUBLIC_APP_ENV`                  | Browser              | Always                            | Public environment label for safe UI/provider selection     |
 | `NEXT_PUBLIC_TURNSTILE_ENABLED`        | Browser              | Always                            | Explicit `true` or `false` feature switch                   |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | Browser              | Turnstile enabled                 | Public Cloudflare widget key                                |
+| `NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED`     | Browser              | Always                            | Shows the server-initiated Google login option              |
 | `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`      | Browser              | Paddle enabled                    | Public Paddle client token                                  |
 | `NEXT_PUBLIC_PADDLE_ENVIRONMENT`       | Browser              | Paddle enabled                    | `sandbox` or `production`                                   |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Browser metadata     | Search Console enabled            | Public verification token                                   |
@@ -93,6 +95,8 @@ Before production deployment, verify:
 - API and web CORS, credential, cookie domain, and SameSite settings agree
 - Paddle environment and client token belong to the same environment
 - Turnstile hostname configuration includes the production domain
+- Turnstile uses the same enabled state on both apps and action names `signup`, `login`, `forgot_password`, and `contact`
+- Google login is shown only when server client credentials exist and Google allows the server callback URL
 - analytics consent behavior matches the deployment jurisdiction
 - HSTS is enabled only after HTTPS is correct for the complete host scope
 - source maps are private when uploaded to a monitoring provider

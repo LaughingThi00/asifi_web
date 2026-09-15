@@ -37,7 +37,10 @@ function cookies(request) {
 function addCors(response) {
   response.setHeader("Access-Control-Allow-Origin", webOrigin);
   response.setHeader("Access-Control-Allow-Credentials", "true");
-  response.setHeader("Access-Control-Allow-Headers", "accept, content-type, x-csrf-token");
+  response.setHeader(
+    "Access-Control-Allow-Headers",
+    "accept, content-type, idempotency-key, x-csrf-token",
+  );
   response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
   response.setHeader("Vary", "Origin");
 }
@@ -185,6 +188,7 @@ const server = createServer(async (request, response) => {
           billingInterval: "month",
           features: ["Private media", "Priority processing"],
           available: true,
+          provider: "pay2s",
         },
       ]);
       return;

@@ -33,7 +33,7 @@ Use integer minor units and ISO 4217 currency codes. Format with the active loca
 2. Web asks the server to create a checkout or pending payment.
 3. Server returns a provider-specific next action and authoritative identifiers.
 4. Web displays the provider UI.
-5. Web polls or refreshes the server status with bounded backoff.
+5. Web listens on Socket.IO namespace `/payments` for `payment.status.changed` and also polls the server with bounded backoff.
 6. Server processes provider confirmation and returns the final state.
 7. Web invalidates account, plan, entitlement, balance, and transaction queries as appropriate.
 
@@ -74,6 +74,8 @@ The UI supports:
 - bounded polling or server-driven refresh
 - success, expired, failed, and retry states
 - recovery after reload using a safe server-visible payment identifier
+
+The WebSocket uses the origin of `NEXT_PUBLIC_API_URL`, sends only the server's HttpOnly cookies, and is loaded dynamically only while a payment is pending. Its payload is an invalidation hint, not proof of payment. A matching event causes an immediate REST refetch; polling continues as the fallback. Only a REST `succeeded` response can show the shared success toast, refresh entitlements/notifications, and redirect to a validated internal path.
 
 Do not ship hardcoded top-up packages, conversion ratios, bonuses, VIP prices, or action costs. Those are server-owned catalog data.
 

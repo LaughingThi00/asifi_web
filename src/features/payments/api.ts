@@ -10,9 +10,11 @@ export async function createCheckout(
   planId: string,
   provider: "paddle" | "pay2s",
 ): Promise<CheckoutResult> {
+  const idempotencyKey = crypto.randomUUID();
   return unwrapApiResult(
     await getBrowserApiClient().POST("/payments/checkouts", {
       body: { planId, provider },
+      headers: { "Idempotency-Key": idempotencyKey },
     }),
   );
 }
@@ -23,9 +25,4 @@ export async function getPayment(paymentId: string): Promise<Payment> {
       params: { path: { paymentId } },
     }),
   );
-}
-
-export async function createBillingPortal(): Promise<string> {
-  const result = unwrapApiResult(await getBrowserApiClient().POST("/payments/portal"));
-  return result.url;
 }

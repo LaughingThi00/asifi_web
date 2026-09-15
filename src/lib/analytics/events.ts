@@ -3,6 +3,10 @@ export type AnalyticsEventMap = {
   pwa_install_result: { outcome: "accepted" | "dismissed" };
   auth_form_submitted: { flow: "login" | "signup" | "forgot_password" | "reset_password" };
   checkout_started: { provider: "paddle" | "pay2s"; planId: string };
+  payment_confirmed: {
+    provider: "paddle" | "pay2s";
+    confirmation: "realtime" | "polling" | "server";
+  };
   media_upload_completed: { kind: "image" | "video" };
 };
 

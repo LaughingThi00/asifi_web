@@ -31,6 +31,7 @@ it("renders a Pay2S checkout as pending until the server confirms payment", asyn
       billingInterval: "month",
       features: ["Private media"],
       available: true,
+      provider: "pay2s",
     },
   ]);
   paymentApi.createCheckout.mockResolvedValue({

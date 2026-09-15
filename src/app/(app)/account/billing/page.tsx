@@ -4,9 +4,9 @@ import { CheckoutWorkspace } from "@/features/payments/components/checkout-works
 export default async function BillingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string }>;
+  searchParams: Promise<{ plan?: string; paymentId?: string; returnTo?: string }>;
 }) {
-  const { plan } = await searchParams;
+  const { plan, paymentId, returnTo } = await searchParams;
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <PageHeading
@@ -15,7 +15,11 @@ export default async function BillingPage({
         description="The server creates every checkout and confirms every payment. This page never grants access on its own."
       />
       <section className="mt-10">
-        <CheckoutWorkspace initialPlanId={plan} />
+        <CheckoutWorkspace
+          initialPlanId={plan}
+          initialPaymentId={paymentId}
+          successRedirect={returnTo}
+        />
       </section>
     </main>
   );

@@ -21,7 +21,7 @@ import { replaceDocument } from "@/lib/navigation/document-navigation";
 
 const passwordSchema = z.object({
   currentPassword: z.string().min(1, "Enter your current password."),
-  newPassword: z.string().min(8, "Use at least 8 characters."),
+  newPassword: z.string().min(12, "Use at least 12 characters."),
 });
 
 export function PasswordChangeForm() {
@@ -158,11 +158,12 @@ export function DeleteAccountControl() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   async function removeAccount() {
+    if (confirmation !== "DELETE") return;
     setPending(true);
     setError(null);
     try {
       unwrapApiResult(
-        await getBrowserApiClient().DELETE("/auth/account", { body: { confirmation } }),
+        await getBrowserApiClient().DELETE("/auth/account", { body: { confirmation: "DELETE" } }),
       );
       replaceDocument("/");
     } catch (caught) {
