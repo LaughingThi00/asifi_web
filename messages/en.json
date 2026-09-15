@@ -1,0 +1,15 @@
+{
+  "common": {
+    "appName": "Web Base",
+    "installApp": "Install app",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save changes"
+  },
+  "auth": {
+    "login": "Log in",
+    "signup": "Create account",
+    "email": "Email",
+    "password": "Password"
+  }
+}
