@@ -7,20 +7,21 @@ state; it does not reproduce those decisions locally.
 ## Requirements
 
 - Node.js 24 (see `.node-version` or `.nvmrc`)
-- Corepack with Yarn 4
+- Corepack with the Yarn version pinned in `package.json`
 - A NestJS API matching `openapi/openapi.json` for real integration work
 
 ```bash
 corepack enable
-yarn install --immutable
-Copy-Item .env.example .env.local # PowerShell
+yarn install --frozen-lockfile
+Copy-Item .env.example .env # PowerShell
 yarn api:sync
 yarn dev
 ```
 
-The web app defaults to `http://127.0.0.1:3000` and the API to
-`http://127.0.0.1:4000/api/v1`. Review `.env.example` before enabling Turnstile, Paddle,
-analytics, or Sentry. Keep server secrets out of `NEXT_PUBLIC_*` variables.
+The web development server binds to `http://127.0.0.1:3000` and the API defaults to
+`http://127.0.0.1:4000/api/v1`. `.env.example` defines the variable names for all
+deployments and forks. Production requires Turnstile. Keep server secrets out of
+`NEXT_PUBLIC_*` variables.
 
 ## Architecture
 

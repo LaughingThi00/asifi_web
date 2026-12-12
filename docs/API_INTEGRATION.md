@@ -21,22 +21,22 @@ yarn api:sync
 
 The sync command reads one configured source:
 
-- `OPENAPI_SCHEMA_FILE` for a local JSON or YAML document
-- `OPENAPI_SCHEMA_URL` for a running server document
+- `OPENAPI_SCHEMA_FILE` for a local JSON document
+- `OPENAPI_SCHEMA_URL` for a running development server. Leave `OPENAPI_SCHEMA_FILE` blank when selecting the URL.
 
 The command must fail on a missing, unreachable, invalid, or empty schema. Generated files contain a warning and are never edited manually.
 
 ## Change workflow
 
 1. Change the DTO or operation in `server`.
-2. Regenerate and expose the server OpenAPI document.
+2. Run `yarn openapi:generate` in `server` and copy the output to `web/openapi/openapi.json`.
 3. Run `yarn api:sync` in `web`.
 4. Review the generated diff for unexpected contract changes.
 5. Adapt the handwritten transport or feature code.
 6. Run `yarn typecheck`, relevant tests, and `yarn build`.
 7. Commit the server and web contract changes in a coordinated release.
 
-CI should regenerate from a pinned schema artifact or compare generated output to detect drift. CI must not depend on an unversioned production endpoint.
+Regenerate from the checked-in schema artifact and review the generated diff before release. A reproducible build uses the reviewed artifact.
 
 ## Transport conventions
 

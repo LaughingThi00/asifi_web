@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import openapiTS, { astToString } from "openapi-typescript";
 
+if (existsSync(".env")) process.loadEnvFile(".env");
 const args = process.argv.slice(2);
 
 function option(name) {
@@ -11,18 +13,16 @@ function option(name) {
 
 async function loadSchema() {
   const url = option("--url") ?? process.env.OPENAPI_SCHEMA_URL;
-  const file = option("--file") ?? process.env.OPENAPI_SCHEMA_FILE ?? "./openapi/openapi.json";
+  const configuredFile = process.env.OPENAPI_SCHEMA_FILE?.trim();
+  const file = option("--file") ?? (configuredFile || "./openapi/openapi.json");
 
-  if (
-    args.includes("--url") ||
-    (url && !args.includes("--file") && process.env.OPENAPI_SCHEMA_FILE === undefined)
-  ) {
+  if (args.includes("--url") || (url && !args.includes("--file") && !configuredFile)) {
     const parsedUrl = new URL(url);
     if (!new Set(["http:", "https:"]).has(parsedUrl.protocol)) {
       throw new Error("The OpenAPI URL must use HTTP or HTTPS.");
     }
     const response = await fetch(parsedUrl, {
-      headers: { accept: "application/json, application/yaml, text/yaml" },
+      headers: { accept: "application/json" },
       signal: AbortSignal.timeout(30_000),
     });
     if (!response.ok) {

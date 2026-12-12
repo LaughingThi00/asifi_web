@@ -4,21 +4,21 @@
 
 Deploy `web` and the NestJS `server` as separate applications. The server remains the source of truth and owns credentials, database access, webhooks, GCS, authorization, payments, and business rules.
 
-The web target must support Node.js 24.21 LTS and Next.js 16.3.5. Static-only hosting is insufficient for routes that require Server Components, dynamic metadata, cookie-aware rendering, or a same-origin API proxy.
+The web target must support the Node.js and Next.js versions pinned in `.node-version` and `package.json`. Static-only hosting is insufficient for routes that require Server Components, dynamic metadata, cookie-aware rendering, or a same-origin API proxy.
 
 ## Build contract
 
 ```bash
 corepack enable
-yarn install --immutable
+yarn install --frozen-lockfile
 yarn api:sync
 yarn verify
 yarn build
 ```
 
-Use Yarn 4.18.0 with the committed Yarn lockfile and node-modules linker. CI and production build from the same lockfile. Do not install with npm or pnpm.
+Use the Yarn version pinned in `package.json` with the committed lockfile.
 
-Contract generation in CI should use a reviewed schema artifact or an immutable server build artifact. Do not make a reproducible web build depend on whatever schema a live production endpoint exposes at that moment.
+Generate types from the reviewed OpenAPI artifact in `openapi/openapi.json`.
 
 ## Required deployment inputs
 
@@ -68,9 +68,9 @@ Build once, run the production Next.js server as a non-root process where suppor
 
 Do not bake secrets into the image. Inject runtime or platform values according to how Next.js embeds public configuration at build time.
 
-## CI gates
+## Local release checks
 
-Every pull request runs:
+Run `yarn verify`, `yarn build`, and `yarn security:deps` before publishing a release. Review generated contract changes with the server artifact. These checks cover:
 
 - immutable install
 - generated-contract drift check
@@ -80,8 +80,6 @@ Every pull request runs:
 - production build
 - appropriate Playwright tests
 - dependency and security scanning
-
-The protected production branch must not deploy with ignored TypeScript errors, skipped lint failures, or a mismatched generated API contract.
 
 ## Release sequence
 
@@ -111,7 +109,7 @@ If a service worker causes a production incident, ship a valid replacement worke
 - Search Console verification and sitemap submission
 - analytics consent and measurement configuration
 - Sentry project, data scrubbing, and private source-map upload
-- deployment secret manager and CI environment protection
+- deployment secret manager
 
 ## Post-deploy verification
 

@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
 
 const host = "127.0.0.1";
-const port = Number(process.env.MOCK_API_PORT ?? 4000);
-const webOrigin = process.env.MOCK_WEB_ORIGIN ?? "http://127.0.0.1:3000";
+const port = 4000;
+const webOrigin = "http://127.0.0.1:3000";
 const csrfToken = "e2e-csrf-token";
 let mediaVersion = 0;
 

@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Button } from "@/components/ui/button";
 import { config } from "@/config/config";
 
@@ -16,6 +16,7 @@ type TurnstileWidget = {
       "expired-callback": () => void;
       "error-callback": () => void;
       "timeout-callback": () => void;
+      "response-field": false;
       theme: "auto";
     },
   ) => string;
@@ -29,28 +30,40 @@ declare global {
   }
 }
 
-type TurnstileFieldProps = {
-  action: "signup" | "login" | "forgot_password" | "contact" | "anonymous_sensitive";
-  onTokenChange: (token: string | null) => void;
+export type TurnstileFieldHandle = {
+  reset(): void;
 };
 
-export function TurnstileField({ action, onTokenChange }: TurnstileFieldProps) {
+type TurnstileFieldProps = {
+  action: "signup" | "login" | "forgot_password" | "contact";
+  onTokenChange: (token: string | null) => void;
+  ref?: Ref<TurnstileFieldHandle>;
+};
+
+export function TurnstileField({ action, onTokenChange, ref }: TurnstileFieldProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
-  const [scriptReady, setScriptReady] = useState(
-    () => typeof window !== "undefined" && Boolean(window.turnstile),
-  );
+  const [scriptReady, setScriptReady] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const siteKey = config.security.turnstileSiteKey;
 
-  const mountWidget = useCallback(() => {
-    if (!config.security.turnstileEnabled || !siteKey || !containerRef.current || !window.turnstile)
-      return;
-    if (widgetIdRef.current) window.turnstile.remove(widgetIdRef.current);
-    widgetIdRef.current = window.turnstile.render(containerRef.current, {
+  const reset = () => {
+    onTokenChange(null);
+    if (widgetIdRef.current === null) return;
+    setMessage(null);
+    window.turnstile?.reset(widgetIdRef.current);
+  };
+  useImperativeHandle(ref, () => ({ reset }));
+
+  useEffect(() => {
+    const widget = window.turnstile;
+    const container = containerRef.current;
+    if (!scriptReady || !siteKey || !container || !widget) return;
+    const widgetId = widget.render(container, {
       sitekey: siteKey,
       action,
       theme: "auto",
+      "response-field": false,
       callback(token) {
         setMessage(null);
         onTokenChange(token);
@@ -68,15 +81,12 @@ export function TurnstileField({ action, onTokenChange }: TurnstileFieldProps) {
         setMessage("Security check timed out. Run it again.");
       },
     });
-  }, [action, onTokenChange, siteKey]);
-
-  useEffect(() => {
-    if (scriptReady) mountWidget();
+    widgetIdRef.current = widgetId;
     return () => {
-      if (widgetIdRef.current && window.turnstile) window.turnstile.remove(widgetIdRef.current);
+      widget.remove(widgetId);
       widgetIdRef.current = null;
     };
-  }, [mountWidget, scriptReady]);
+  }, [action, onTokenChange, scriptReady, siteKey]);
 
   if (!config.security.turnstileEnabled) return null;
 
@@ -85,29 +95,22 @@ export function TurnstileField({ action, onTokenChange }: TurnstileFieldProps) {
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
-        onLoad={() => setScriptReady(true)}
-        onError={() =>
-          setMessage("Security check could not load. Check your connection and retry.")
-        }
+        onReady={() => setScriptReady(true)}
+        onError={() => {
+          onTokenChange(null);
+          setMessage("Security check could not load. Check your connection and reload the page.");
+        }}
       />
       <div ref={containerRef} className="min-h-[65px]" aria-label="Security check" />
       {message ? (
         <div className="flex items-center justify-between gap-3" role="alert">
           <p className="text-danger text-sm">{message}</p>
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              setMessage(null);
-              onTokenChange(null);
-              if (widgetIdRef.current) window.turnstile?.reset(widgetIdRef.current);
-              else mountWidget();
-            }}
-          >
-            <RotateCcw aria-hidden="true" />
-            Retry
-          </Button>
+          {scriptReady ? (
+            <Button type="button" size="sm" variant="secondary" onClick={reset}>
+              <RotateCcw aria-hidden="true" />
+              Retry
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </div>

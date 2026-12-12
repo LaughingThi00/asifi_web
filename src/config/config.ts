@@ -32,6 +32,32 @@ const publicEnvironmentSchema = z
     sentryDsn: optionalUrl,
   })
   .superRefine((value, context) => {
+    for (const key of ["appUrl", "apiUrl"] as const) {
+      let url: URL;
+      try {
+        url = new URL(value[key]);
+      } catch {
+        continue;
+      }
+      if (
+        !["http:", "https:"].includes(url.protocol) ||
+        url.username ||
+        url.password ||
+        url.search ||
+        url.hash ||
+        (key === "appUrl" && url.pathname !== "/")
+      ) {
+        context.addIssue({
+          code: "custom",
+          path: [key],
+          message:
+            key === "appUrl"
+              ? "NEXT_PUBLIC_APP_URL must be an HTTP(S) origin without credentials."
+              : "NEXT_PUBLIC_API_URL must be an HTTP(S) base URL without credentials or query parameters.",
+        });
+      }
+    }
+
     if (value.turnstileEnabled && !value.turnstileSiteKey) {
       context.addIssue({
         code: "custom",
@@ -40,14 +66,11 @@ const publicEnvironmentSchema = z
       });
     }
 
-    if (
-      value.appEnvironment === "production" &&
-      value.turnstileSiteKey === "1x00000000000000000000AA"
-    ) {
+    if (value.turnstileEnabled && /^[123]x0+(AA|AB|BB|FF)$/.test(value.turnstileSiteKey ?? "")) {
       context.addIssue({
         code: "custom",
         path: ["turnstileSiteKey"],
-        message: "Cloudflare's test site key cannot be used in production.",
+        message: "Use a registered Turnstile site key for hostname and action validation.",
       });
     }
 
@@ -56,6 +79,20 @@ const publicEnvironmentSchema = z
         code: "custom",
         path: ["appUrl"],
         message: "NEXT_PUBLIC_APP_URL must use HTTPS in production.",
+      });
+    }
+    if (value.appEnvironment === "production" && !value.apiUrl.startsWith("https://")) {
+      context.addIssue({
+        code: "custom",
+        path: ["apiUrl"],
+        message: "NEXT_PUBLIC_API_URL must use HTTPS in production.",
+      });
+    }
+    if (value.appEnvironment === "production" && !value.turnstileEnabled) {
+      context.addIssue({
+        code: "custom",
+        path: ["turnstileEnabled"],
+        message: "NEXT_PUBLIC_TURNSTILE_ENABLED must be true in production.",
       });
     }
   });

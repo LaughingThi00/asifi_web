@@ -84,7 +84,7 @@ The frontend:
 - supports widget reset and network error states
 - prevents submission while a required token is absent
 
-The server validates token, hostname, action, freshness, and reuse. Production must fail closed when Turnstile is required. Only official test keys or explicit test configuration may be used outside production.
+The server validates the token through Siteverify, checks hostname and action, and rejects reuse across server replicas. Production requires a registered widget. Local development may disable the widget explicitly. Use a registered development widget to exercise live hostname and action checks.
 
 ## Permissions and entitlements
 

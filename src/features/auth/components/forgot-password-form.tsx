@@ -1,14 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { config } from "@/config/config";
-import { TurnstileField } from "@/features/security/turnstile-field";
+import { TurnstileField, type TurnstileFieldHandle } from "@/features/security/turnstile-field";
 import { getBrowserApiClient } from "@/lib/api/client";
 import { errorMessage, unwrapApiResult } from "@/lib/api/errors";
 import { trackEvent } from "@/lib/analytics/events";
@@ -18,6 +18,7 @@ type FormValues = z.infer<typeof schema>;
 
 export function ForgotPasswordForm() {
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileFieldHandle>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const {
@@ -25,9 +26,8 @@ export function ForgotPasswordForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
-  const onTurnstileToken = useCallback((token: string | null) => setTurnstileToken(token), []);
 
-  const onSubmit = handleSubmit(async (values) => {
+  const submit = async (values: FormValues) => {
     if (config.security.turnstileEnabled && !turnstileToken) {
       setFormError("Complete the security check, then try again.");
       return;
@@ -43,9 +43,9 @@ export function ForgotPasswordForm() {
       setMessage("If an account matches that email, the server will send reset instructions.");
     } catch (error) {
       setFormError(errorMessage(error));
-      setTurnstileToken(null);
+      turnstile.current?.reset();
     }
-  });
+  };
 
   if (message)
     return (
@@ -58,7 +58,7 @@ export function ForgotPasswordForm() {
     );
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5" noValidate>
+    <form onSubmit={(event) => void handleSubmit(submit)(event)} className="grid gap-5" noValidate>
       <Field id="email" label="Email" required error={errors.email?.message}>
         <Input
           id="email"
@@ -70,7 +70,7 @@ export function ForgotPasswordForm() {
           {...register("email")}
         />
       </Field>
-      <TurnstileField action="forgot_password" onTokenChange={onTurnstileToken} />
+      <TurnstileField ref={turnstile} action="forgot_password" onTokenChange={setTurnstileToken} />
       {formError ? (
         <p className="bg-danger/10 text-danger rounded-md p-3 text-sm" role="alert">
           {formError}

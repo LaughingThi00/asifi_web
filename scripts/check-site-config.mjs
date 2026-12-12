@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 
-const production =
-  process.env.APP_ENV === "production" || process.env.NEXT_PUBLIC_APP_ENV === "production";
+if (existsSync(".env")) process.loadEnvFile(".env");
+const production = process.env.NEXT_PUBLIC_APP_ENV === "production";
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 const siteSource = readFileSync("src/config/site.ts", "utf8");
 const requiredFiles = [

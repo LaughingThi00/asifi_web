@@ -1,5 +1,10 @@
 import * as Sentry from "@sentry/nextjs";
 import { config } from "@/config/config";
+import {
+  scrubMonitoringBreadcrumb,
+  scrubMonitoringEvent,
+  scrubMonitoringSpan,
+} from "@/lib/security/monitoring";
 
 if (config.monitoring.sentryDsn) {
   Sentry.init({
@@ -9,6 +14,10 @@ if (config.monitoring.sentryDsn) {
     replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 0,
     sendDefaultPii: false,
+    beforeSend: scrubMonitoringEvent,
+    beforeSendTransaction: scrubMonitoringEvent,
+    beforeBreadcrumb: scrubMonitoringBreadcrumb,
+    beforeSendSpan: scrubMonitoringSpan,
   });
 }
 

@@ -133,7 +133,7 @@ export default function HomePage() {
               {
                 icon: FileCheck2,
                 title: "Delivery",
-                copy: "PWA, SEO, monitoring, tests, CI, and project handoff docs.",
+                copy: "PWA, SEO, monitoring, tests, and project handoff docs.",
               },
             ].map(({ icon: Icon, title, copy }) => (
               <article key={title}>

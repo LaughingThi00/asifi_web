@@ -77,7 +77,7 @@ Load Google Analytics only when `NEXT_PUBLIC_GA_ID` is valid, the feature is ena
 
 ## Sentry
 
-Sentry is optional and configured through a central adapter. Scrub request headers, cookies, query strings, form values, breadcrumbs, and user context before transport. Use private source-map upload credentials only in CI or the deployment platform. A public DSN is not a license to collect sensitive data.
+Sentry is optional and configured through a central adapter. Scrub request headers, cookies, query strings, form values, breadcrumbs, and user context before transport. Configure any private source-map upload through the deployment platform.
 
 ## Web Vitals
 

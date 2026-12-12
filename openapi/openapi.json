@@ -10,7 +10,9 @@
             "description": ""
           }
         },
-        "tags": ["config"]
+        "tags": [
+          "config"
+        ]
       }
     },
     "/health/live": {
@@ -22,7 +24,9 @@
             "description": ""
           }
         },
-        "tags": ["Health"]
+        "tags": [
+          "Health"
+        ]
       }
     },
     "/health/ready": {
@@ -34,7 +38,9 @@
             "description": ""
           }
         },
-        "tags": ["Health"]
+        "tags": [
+          "Health"
+        ]
       }
     },
     "/api/v1/auth/csrf": {
@@ -53,7 +59,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/signup": {
@@ -82,7 +90,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/login": {
@@ -111,7 +121,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/refresh": {
@@ -140,7 +152,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/logout": {
@@ -152,7 +166,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/session": {
@@ -171,7 +187,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/me": {
@@ -190,7 +208,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/forgot-password": {
@@ -212,7 +232,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/reset-password": {
@@ -234,7 +256,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/verify-email": {
@@ -256,7 +280,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/password": {
@@ -278,7 +304,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/change-password": {
@@ -300,7 +328,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/sessions": {
@@ -322,7 +352,9 @@
             }
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       },
       "delete": {
         "operationId": "AuthController_revokeAll_v1",
@@ -332,7 +364,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/sessions/{sessionId}": {
@@ -353,7 +387,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/account": {
@@ -375,7 +411,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/oauth/google/start": {
@@ -387,7 +425,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/oauth/google": {
@@ -399,7 +439,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/auth/oauth/google/callback": {
@@ -428,7 +470,9 @@
             "description": ""
           }
         },
-        "tags": ["auth"]
+        "tags": [
+          "auth"
+        ]
       }
     },
     "/api/v1/users/me": {
@@ -457,7 +501,9 @@
             }
           }
         },
-        "tags": ["users"]
+        "tags": [
+          "users"
+        ]
       }
     },
     "/api/v1/admin/config": {
@@ -469,7 +515,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       },
       "put": {
         "operationId": "ConfigManagerController_update_v1",
@@ -489,7 +537,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/overview": {
@@ -508,7 +558,9 @@
             }
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/users": {
@@ -544,7 +596,9 @@
             }
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/users/{userId}": {
@@ -572,7 +626,9 @@
             }
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       },
       "patch": {
         "operationId": "AdminController_status_v1",
@@ -608,7 +664,9 @@
             }
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/users/{id}/access": {
@@ -639,7 +697,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/payments": {
@@ -660,7 +720,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/audit": {
@@ -672,7 +734,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/admin/integration-health": {
@@ -684,7 +748,9 @@
             "description": ""
           }
         },
-        "tags": ["admin"]
+        "tags": [
+          "admin"
+        ]
       }
     },
     "/api/v1/organizations": {
@@ -696,7 +762,9 @@
             "description": ""
           }
         },
-        "tags": ["organizations"]
+        "tags": [
+          "organizations"
+        ]
       },
       "post": {
         "operationId": "OrganizationsController_create_v1",
@@ -716,7 +784,9 @@
             "description": ""
           }
         },
-        "tags": ["organizations"]
+        "tags": [
+          "organizations"
+        ]
       }
     },
     "/api/v1/billing/plans": {
@@ -738,7 +808,9 @@
             }
           }
         },
-        "tags": ["billing"]
+        "tags": [
+          "billing"
+        ]
       }
     },
     "/api/v1/entitlements": {
@@ -757,7 +829,9 @@
             }
           }
         },
-        "tags": ["entitlements"]
+        "tags": [
+          "entitlements"
+        ]
       }
     },
     "/api/v1/payments/checkouts": {
@@ -795,7 +869,9 @@
             }
           }
         },
-        "tags": ["payments"]
+        "tags": [
+          "payments"
+        ]
       }
     },
     "/api/v1/payments/{paymentId}/qr": {
@@ -816,7 +892,9 @@
             "description": ""
           }
         },
-        "tags": ["payments"]
+        "tags": [
+          "payments"
+        ]
       }
     },
     "/api/v1/payments/{paymentId}": {
@@ -844,7 +922,9 @@
             }
           }
         },
-        "tags": ["payments"]
+        "tags": [
+          "payments"
+        ]
       }
     },
     "/api/v1/notifications": {
@@ -872,7 +952,9 @@
             }
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/notifications/preferences": {
@@ -891,7 +973,9 @@
             }
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       },
       "patch": {
         "operationId": "NotificationsController_updatePreferences_v1",
@@ -918,7 +1002,9 @@
             }
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/notifications/{notificationId}": {
@@ -956,7 +1042,9 @@
             }
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/notifications/{notificationId}/read": {
@@ -984,7 +1072,9 @@
             }
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/notifications/events": {
@@ -996,7 +1086,9 @@
             "description": ""
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/notifications/stream": {
@@ -1008,7 +1100,9 @@
             "description": ""
           }
         },
-        "tags": ["notifications"]
+        "tags": [
+          "notifications"
+        ]
       }
     },
     "/api/v1/webhooks/pay2s": {
@@ -1020,7 +1114,9 @@
             "description": ""
           }
         },
-        "tags": ["webhooks"]
+        "tags": [
+          "webhooks"
+        ]
       }
     },
     "/api/v1/webhooks/paddle": {
@@ -1032,7 +1128,9 @@
             "description": ""
           }
         },
-        "tags": ["webhooks"]
+        "tags": [
+          "webhooks"
+        ]
       }
     },
     "/api/v1/media": {
@@ -1060,7 +1158,9 @@
             }
           }
         },
-        "tags": ["media"]
+        "tags": [
+          "media"
+        ]
       }
     },
     "/api/v1/media/{mediaId}": {
@@ -1088,7 +1188,9 @@
             }
           }
         },
-        "tags": ["media"]
+        "tags": [
+          "media"
+        ]
       },
       "get": {
         "operationId": "MediaController_contentCompatibility_v1",
@@ -1107,7 +1209,9 @@
             "description": ""
           }
         },
-        "tags": ["media"]
+        "tags": [
+          "media"
+        ]
       },
       "delete": {
         "operationId": "MediaController_remove_v1",
@@ -1126,7 +1230,9 @@
             "description": ""
           }
         },
-        "tags": ["media"]
+        "tags": [
+          "media"
+        ]
       }
     },
     "/api/v1/media/{mediaId}/content": {
@@ -1147,7 +1253,9 @@
             "description": ""
           }
         },
-        "tags": ["media"]
+        "tags": [
+          "media"
+        ]
       }
     },
     "/api/v1/reports": {
@@ -1169,7 +1277,9 @@
             "description": ""
           }
         },
-        "tags": ["reports"]
+        "tags": [
+          "reports"
+        ]
       }
     },
     "/api/v1/reports/admin/queue": {
@@ -1181,7 +1291,9 @@
             "description": ""
           }
         },
-        "tags": ["reports"]
+        "tags": [
+          "reports"
+        ]
       }
     },
     "/api/v1/reports/admin/{id}": {
@@ -1212,7 +1324,9 @@
             "description": ""
           }
         },
-        "tags": ["reports"]
+        "tags": [
+          "reports"
+        ]
       }
     },
     "/api/v1/legal/consents": {
@@ -1234,7 +1348,9 @@
             "description": ""
           }
         },
-        "tags": ["legal"]
+        "tags": [
+          "legal"
+        ]
       }
     },
     "/api/v1/contact": {
@@ -1256,7 +1372,9 @@
             "description": ""
           }
         },
-        "tags": ["contact"]
+        "tags": [
+          "contact"
+        ]
       }
     }
   },
@@ -1284,11 +1402,20 @@
             "type": "string"
           }
         },
-        "required": ["csrfToken"]
+        "required": [
+          "csrfToken"
+        ]
       },
       "SignupDto": {
         "type": "object",
         "properties": {
+          "turnstileToken": {
+            "type": "string",
+            "writeOnly": true,
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Required when the server has Turnstile enabled."
+          },
           "email": {
             "type": "string"
           },
@@ -1306,13 +1433,14 @@
           "acceptTerms": {
             "type": "boolean",
             "description": "The user explicitly accepted the current terms."
-          },
-          "turnstileToken": {
-            "type": "string",
-            "writeOnly": true
           }
         },
-        "required": ["email", "password", "name", "acceptTerms"]
+        "required": [
+          "email",
+          "password",
+          "name",
+          "acceptTerms"
+        ]
       },
       "User": {
         "type": "object",
@@ -1331,7 +1459,11 @@
             "type": "string"
           }
         },
-        "required": ["id", "email", "name"]
+        "required": [
+          "id",
+          "email",
+          "name"
+        ]
       },
       "Session": {
         "type": "object",
@@ -1352,24 +1484,35 @@
             "type": "string"
           }
         },
-        "required": ["user", "isAdmin", "permissions"]
+        "required": [
+          "user",
+          "isAdmin",
+          "permissions"
+        ]
       },
       "LoginDto": {
         "type": "object",
         "properties": {
+          "turnstileToken": {
+            "type": "string",
+            "writeOnly": true,
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Required when the server has Turnstile enabled."
+          },
           "email": {
             "type": "string"
           },
           "password": {
             "type": "string",
-            "writeOnly": true
-          },
-          "turnstileToken": {
-            "type": "string",
-            "writeOnly": true
+            "writeOnly": true,
+            "maxLength": 128
           }
         },
-        "required": ["email", "password"]
+        "required": [
+          "email",
+          "password"
+        ]
       },
       "RefreshDto": {
         "type": "object",
@@ -1378,15 +1521,20 @@
       "ForgotPasswordDto": {
         "type": "object",
         "properties": {
-          "email": {
-            "type": "string"
-          },
           "turnstileToken": {
             "type": "string",
-            "writeOnly": true
+            "writeOnly": true,
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Required when the server has Turnstile enabled."
+          },
+          "email": {
+            "type": "string"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "ResetPasswordDto": {
         "type": "object",
@@ -1402,7 +1550,10 @@
             "writeOnly": true
           }
         },
-        "required": ["token", "password"]
+        "required": [
+          "token",
+          "password"
+        ]
       },
       "VerifyEmailDto": {
         "type": "object",
@@ -1412,7 +1563,9 @@
             "writeOnly": true
           }
         },
-        "required": ["token"]
+        "required": [
+          "token"
+        ]
       },
       "ChangePasswordDto": {
         "type": "object",
@@ -1428,7 +1581,10 @@
             "writeOnly": true
           }
         },
-        "required": ["currentPassword", "newPassword"]
+        "required": [
+          "currentPassword",
+          "newPassword"
+        ]
       },
       "AuthSession": {
         "type": "object",
@@ -1454,17 +1610,26 @@
             "type": "string"
           }
         },
-        "required": ["id", "createdAt", "lastSeenAt", "current"]
+        "required": [
+          "id",
+          "createdAt",
+          "lastSeenAt",
+          "current"
+        ]
       },
       "DeleteAccountDto": {
         "type": "object",
         "properties": {
           "confirmation": {
             "type": "string",
-            "enum": ["DELETE"]
+            "enum": [
+              "DELETE"
+            ]
           }
         },
-        "required": ["confirmation"]
+        "required": [
+          "confirmation"
+        ]
       },
       "UpdateProfileDto": {
         "type": "object",
@@ -1498,7 +1663,11 @@
             "maxLength": 500
           }
         },
-        "required": ["key", "value", "reason"]
+        "required": [
+          "key",
+          "value",
+          "reason"
+        ]
       },
       "AdminOverview": {
         "type": "object",
@@ -1514,10 +1683,19 @@
           },
           "integrationHealth": {
             "type": "string",
-            "enum": ["healthy", "degraded", "down"]
+            "enum": [
+              "healthy",
+              "degraded",
+              "down"
+            ]
           }
         },
-        "required": ["openReports", "failedWebhooks", "activeUsers", "integrationHealth"]
+        "required": [
+          "openReports",
+          "failedWebhooks",
+          "activeUsers",
+          "integrationHealth"
+        ]
       },
       "AdminUser": {
         "type": "object",
@@ -1534,14 +1712,24 @@
           },
           "status": {
             "type": "string",
-            "enum": ["active", "suspended", "pending"]
+            "enum": [
+              "active",
+              "suspended",
+              "pending"
+            ]
           },
           "createdAt": {
             "format": "date-time",
             "type": "string"
           }
         },
-        "required": ["id", "email", "name", "status", "createdAt"]
+        "required": [
+          "id",
+          "email",
+          "name",
+          "status",
+          "createdAt"
+        ]
       },
       "AdminUserPage": {
         "type": "object",
@@ -1559,14 +1747,21 @@
             "type": "number"
           }
         },
-        "required": ["items", "page", "total"]
+        "required": [
+          "items",
+          "page",
+          "total"
+        ]
       },
       "UpdateUserStatusDto": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["active", "suspended"]
+            "enum": [
+              "active",
+              "suspended"
+            ]
           },
           "reason": {
             "type": "string",
@@ -1574,7 +1769,10 @@
             "maxLength": 500
           }
         },
-        "required": ["status", "reason"]
+        "required": [
+          "status",
+          "reason"
+        ]
       },
       "UpdateAccessDto": {
         "type": "object",
@@ -1595,7 +1793,11 @@
             "type": "string"
           }
         },
-        "required": ["roles", "permissions", "reason"]
+        "required": [
+          "roles",
+          "permissions",
+          "reason"
+        ]
       },
       "CreateOrganizationDto": {
         "type": "object",
@@ -1606,7 +1808,9 @@
             "maxLength": 120
           }
         },
-        "required": ["name"]
+        "required": [
+          "name"
+        ]
       },
       "Plan": {
         "type": "object",
@@ -1619,7 +1823,11 @@
           },
           "kind": {
             "type": "string",
-            "enum": ["free", "one_time", "subscription"]
+            "enum": [
+              "free",
+              "one_time",
+              "subscription"
+            ]
           },
           "currency": {
             "type": "string"
@@ -1629,7 +1837,10 @@
           },
           "billingInterval": {
             "type": "string",
-            "enum": ["month", "year"]
+            "enum": [
+              "month",
+              "year"
+            ]
           },
           "features": {
             "type": "array",
@@ -1642,7 +1853,10 @@
           },
           "provider": {
             "type": "string",
-            "enum": ["paddle", "pay2s"]
+            "enum": [
+              "paddle",
+              "pay2s"
+            ]
           }
         },
         "required": [
@@ -1675,7 +1889,10 @@
             "type": "number"
           }
         },
-        "required": ["key", "enabled"]
+        "required": [
+          "key",
+          "enabled"
+        ]
       },
       "EntitlementSnapshot": {
         "type": "object",
@@ -1690,14 +1907,19 @@
             }
           }
         },
-        "required": ["planName", "entitlements"]
+        "required": [
+          "planName",
+          "entitlements"
+        ]
       },
       "PaddleCheckout": {
         "type": "object",
         "properties": {
           "provider": {
             "type": "string",
-            "enum": ["paddle"]
+            "enum": [
+              "paddle"
+            ]
           },
           "paymentId": {
             "type": "string"
@@ -1707,17 +1929,26 @@
           },
           "status": {
             "type": "string",
-            "enum": ["pending"]
+            "enum": [
+              "pending"
+            ]
           }
         },
-        "required": ["provider", "paymentId", "transactionId", "status"]
+        "required": [
+          "provider",
+          "paymentId",
+          "transactionId",
+          "status"
+        ]
       },
       "Pay2sCheckout": {
         "type": "object",
         "properties": {
           "provider": {
             "type": "string",
-            "enum": ["pay2s"]
+            "enum": [
+              "pay2s"
+            ]
           },
           "paymentId": {
             "type": "string"
@@ -1744,7 +1975,9 @@
           },
           "status": {
             "type": "string",
-            "enum": ["pending"]
+            "enum": [
+              "pending"
+            ]
           }
         },
         "required": [
@@ -1766,11 +1999,20 @@
           },
           "provider": {
             "type": "string",
-            "enum": ["paddle", "pay2s"]
+            "enum": [
+              "paddle",
+              "pay2s"
+            ]
           },
           "status": {
             "type": "string",
-            "enum": ["pending", "succeeded", "failed", "expired", "refunded"]
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "expired",
+              "refunded"
+            ]
           },
           "updatedAt": {
             "format": "date-time",
@@ -1780,20 +2022,31 @@
             "type": "string"
           }
         },
-        "required": ["id", "provider", "status", "updatedAt"]
+        "required": [
+          "id",
+          "provider",
+          "status",
+          "updatedAt"
+        ]
       },
       "CreateCheckoutDto": {
         "type": "object",
         "properties": {
           "provider": {
             "type": "string",
-            "enum": ["pay2s", "paddle"]
+            "enum": [
+              "pay2s",
+              "paddle"
+            ]
           },
           "planId": {
             "type": "string"
           }
         },
-        "required": ["provider", "planId"]
+        "required": [
+          "provider",
+          "planId"
+        ]
       },
       "Notification": {
         "type": "object",
@@ -1818,7 +2071,13 @@
             "type": "string"
           }
         },
-        "required": ["id", "title", "body", "read", "createdAt"]
+        "required": [
+          "id",
+          "title",
+          "body",
+          "read",
+          "createdAt"
+        ]
       },
       "NotificationPage": {
         "type": "object",
@@ -1836,7 +2095,11 @@
             "type": "number"
           }
         },
-        "required": ["items", "page", "total"]
+        "required": [
+          "items",
+          "page",
+          "total"
+        ]
       },
       "NotificationPreferences": {
         "type": "object",
@@ -1851,7 +2114,11 @@
             "type": "boolean"
           }
         },
-        "required": ["emailProduct", "emailSecurity", "inApp"]
+        "required": [
+          "emailProduct",
+          "emailSecurity",
+          "inApp"
+        ]
       },
       "NotificationPreferencesDto": {
         "type": "object",
@@ -1866,7 +2133,11 @@
             "type": "boolean"
           }
         },
-        "required": ["emailProduct", "emailSecurity", "inApp"]
+        "required": [
+          "emailProduct",
+          "emailSecurity",
+          "inApp"
+        ]
       },
       "ReadNotificationDto": {
         "type": "object",
@@ -1875,7 +2146,9 @@
             "type": "boolean"
           }
         },
-        "required": ["read"]
+        "required": [
+          "read"
+        ]
       },
       "Media": {
         "type": "object",
@@ -1885,14 +2158,25 @@
           },
           "kind": {
             "type": "string",
-            "enum": ["image", "video"]
+            "enum": [
+              "image",
+              "video"
+            ]
           },
           "status": {
             "type": "string",
-            "enum": ["ready", "processing", "failed"]
+            "enum": [
+              "ready",
+              "processing",
+              "failed"
+            ]
           }
         },
-        "required": ["mediaId", "kind", "status"]
+        "required": [
+          "mediaId",
+          "kind",
+          "status"
+        ]
       },
       "CreateReportDto": {
         "type": "object",
@@ -1910,20 +2194,31 @@
             "type": "string"
           }
         },
-        "required": ["targetType", "targetId", "reason", "details"]
+        "required": [
+          "targetType",
+          "targetId",
+          "reason",
+          "details"
+        ]
       },
       "ResolveReportDto": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["resolved", "rejected"]
+            "enum": [
+              "resolved",
+              "rejected"
+            ]
           },
           "resolution": {
             "type": "string"
           }
         },
-        "required": ["status", "resolution"]
+        "required": [
+          "status",
+          "resolution"
+        ]
       },
       "ConsentDto": {
         "type": "object",
@@ -1935,11 +2230,21 @@
             "type": "string"
           }
         },
-        "required": ["documentType", "version"]
+        "required": [
+          "documentType",
+          "version"
+        ]
       },
       "ContactDto": {
         "type": "object",
         "properties": {
+          "turnstileToken": {
+            "type": "string",
+            "writeOnly": true,
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Required when the server has Turnstile enabled."
+          },
           "name": {
             "type": "string",
             "minLength": 2,
@@ -1952,13 +2257,13 @@
             "type": "string",
             "minLength": 10,
             "maxLength": 5000
-          },
-          "turnstileToken": {
-            "type": "string",
-            "writeOnly": true
           }
         },
-        "required": ["name", "email", "message"]
+        "required": [
+          "name",
+          "email",
+          "message"
+        ]
       },
       "ApiProblem": {
         "type": "object",
@@ -1985,7 +2290,10 @@
             }
           }
         },
-        "required": ["status", "title"]
+        "required": [
+          "status",
+          "title"
+        ]
       },
       "CheckoutResult": {
         "oneOf": [

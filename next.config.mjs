@@ -3,7 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const isDevelopment = process.env.NODE_ENV === "development";
-const appEnvironment = process.env.APP_ENV ?? process.env.NEXT_PUBLIC_APP_ENV ?? "local";
+const appEnvironment = process.env.NEXT_PUBLIC_APP_ENV ?? "local";
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://127.0.0.1:3000";
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:4000/api/v1";
 
@@ -16,15 +16,17 @@ function originOf(value) {
 }
 
 const apiOrigin = originOf(apiUrl);
+const turnstileOrigins =
+  process.env.NEXT_PUBLIC_TURNSTILE_ENABLED === "true" ? " https://challenges.cloudflare.com" : "";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://cdn.paddle.com https://www.googletagmanager.com`,
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}${turnstileOrigins} https://cdn.paddle.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  `connect-src 'self' ${apiOrigin} https://challenges.cloudflare.com https://*.sentry.io https://www.google-analytics.com`,
+  `connect-src 'self' ${apiOrigin}${turnstileOrigins} https://*.sentry.io https://www.google-analytics.com`,
   `img-src 'self' data: blob: ${apiOrigin} https://*.paddle.com`,
   "font-src 'self' data:",
   "media-src 'self' blob: " + apiOrigin,
-  "frame-src https://challenges.cloudflare.com https://*.paddle.com",
+  `frame-src https://*.paddle.com${turnstileOrigins}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -48,7 +50,7 @@ const securityHeaders = [
 if (appEnvironment === "production" && appUrl.startsWith("https://")) {
   securityHeaders.push({
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=31536000",
   });
 }
 
@@ -61,6 +63,13 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      ...["/reset-password", "/verify-email"].map((source) => ({
+        source,
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      })),
       {
         source: "/sw.js",
         headers: [

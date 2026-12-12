@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { config } from "@/config/config";
-import { TurnstileField } from "@/features/security/turnstile-field";
+import { TurnstileField, type TurnstileFieldHandle } from "@/features/security/turnstile-field";
 import { getBrowserApiClient } from "@/lib/api/client";
 import { errorMessage, unwrapApiResult } from "@/lib/api/errors";
 
@@ -26,6 +26,7 @@ type Values = z.infer<typeof schema>;
 
 export function ContactForm() {
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileFieldHandle>(null);
   const [status, setStatus] = useState<{ kind: "success" | "error"; message: string } | null>(null);
   const {
     register,
@@ -33,9 +34,8 @@ export function ContactForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) });
-  const onTurnstileToken = useCallback((token: string | null) => setTurnstileToken(token), []);
 
-  const onSubmit = handleSubmit(async (values) => {
+  const submit = async (values: Values) => {
     if (config.security.turnstileEnabled && !turnstileToken) {
       setStatus({ kind: "error", message: "Complete the security check, then try again." });
       return;
@@ -51,12 +51,13 @@ export function ContactForm() {
       setStatus({ kind: "success", message: "Message sent. The support team can reply by email." });
     } catch (error) {
       setStatus({ kind: "error", message: errorMessage(error) });
-      setTurnstileToken(null);
+    } finally {
+      turnstile.current?.reset();
     }
-  });
+  };
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5" noValidate>
+    <form onSubmit={(event) => void handleSubmit(submit)(event)} className="grid gap-5" noValidate>
       <Field id="contact-name" label="Name" required error={errors.name?.message}>
         <Input
           id="contact-name"
@@ -85,7 +86,7 @@ export function ContactForm() {
           {...register("message")}
         />
       </Field>
-      <TurnstileField action="contact" onTokenChange={onTurnstileToken} />
+      <TurnstileField ref={turnstile} action="contact" onTokenChange={setTurnstileToken} />
       {status ? (
         <p
           className={status.kind === "error" ? "text-danger text-sm" : "text-success text-sm"}

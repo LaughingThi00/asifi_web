@@ -89,16 +89,17 @@ Offline writes require a separate documented security and conflict model.
 
 Keep browser state, analytics, error events, and logs limited to what the UI needs. Redact user input and identifiers where possible. Do not put sensitive data into URL query strings, query keys, DOM data attributes, or client-visible source maps.
 
+Reset and email verification routes send `Referrer-Policy: no-referrer` and request private, non-cacheable responses. The monitoring adapter strips request headers, query strings, cookies, bodies, and breadcrumb payloads before export. Keep secrets out of error messages and custom telemetry.
+
 Upload source maps privately to the monitoring provider and remove them from public deployment output when supported.
 
-## Dependency and pipeline controls
+## Dependency and release checks
 
 - Use a single immutable Yarn lockfile.
-- Run lint, typecheck, tests, and production build in CI.
-- Enable dependency update and vulnerability scanning.
+- Run `yarn verify`, `yarn build`, and `yarn security:deps` before release.
+- Review dependency updates and audit results.
 - Review lifecycle scripts and new transitive dependencies.
-- Pin CI actions to trusted immutable references according to repository policy.
-- Keep secrets in the deployment platform, never workflow source.
+- Keep secrets in the deployment platform.
 - Do not use ignored TypeScript errors or disabled lint rules as a release strategy.
 
 ## Release checklist

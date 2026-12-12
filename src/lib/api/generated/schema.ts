@@ -891,6 +891,7 @@ export interface components {
             email: string;
             message: string;
             name: string;
+            /** @description Required when the server has Turnstile enabled. */
             turnstileToken?: string;
         };
         CreateCheckoutDto: {
@@ -927,11 +928,13 @@ export interface components {
         };
         ForgotPasswordDto: {
             email: string;
+            /** @description Required when the server has Turnstile enabled. */
             turnstileToken?: string;
         };
         LoginDto: {
             email: string;
             password: string;
+            /** @description Required when the server has Turnstile enabled. */
             turnstileToken?: string;
         };
         Media: {
@@ -1037,6 +1040,7 @@ export interface components {
             email: string;
             name: string;
             password: string;
+            /** @description Required when the server has Turnstile enabled. */
             turnstileToken?: string;
         };
         UpdateAccessDto: {

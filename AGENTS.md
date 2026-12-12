@@ -26,7 +26,7 @@ Do not call GCS or secret-bearing provider APIs from the browser. Do not constru
 - Treat server OpenAPI as the contract. Run `yarn api:sync`; consume the generated types through the established typed client. Never hand-edit generated files or recreate NestJS DTOs locally.
 - Use backend-set `HttpOnly` cookies for credentials and the correct credential mode. Never store access tokens, refresh tokens, or session credentials in `localStorage`, `sessionStorage`, IndexedDB, client-readable cookies, URLs, or logs.
 - Obtain CSRF tokens through the server integration, keep them in memory where practical, attach them to mutations, and refresh them when the session changes. Initiate OAuth through server routes.
-- Access environment variables only through the typed config layer. Keep `NODE_ENV` to `development`, `production`, or `test`; use `APP_ENV` for deployment environments. Only intentionally public values may use `NEXT_PUBLIC_*`. Never expose secrets to browser bundles or source maps.
+- Access application environment variables through the typed config layer. Use this repository's `.env.example` as the naming contract in every fork and deployment. Update the example, readers, and docs together when a key changes. Keep `NODE_ENV` to `development`, `production`, or `test`. Use `NEXT_PUBLIC_APP_ENV` for the web deployment label. Only intentionally public values may use `NEXT_PUBLIC_*`. Never expose secrets to browser bundles or source maps.
 - Validate redirects and external URLs, avoid unsafe HTML, and preserve centralized security headers and conservative service-worker caching. Never cache tokens, authenticated mutations, admin/payment responses, or `Set-Cookie` responses.
 
 ## Frontend architecture
