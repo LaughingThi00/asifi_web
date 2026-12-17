@@ -1,50 +1,50 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
-import { PrivacySettingsButton } from "@/features/privacy/privacy-settings-button";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = createPageMetadata({ title: "Privacy", path: "/privacy" });
+export const metadata: Metadata = createPageMetadata({ title: "Quyền riêng tư", path: "/privacy" });
 
 export default function PrivacyPage() {
   return (
     <LegalPage
-      title="Privacy policy"
-      summary="This template identifies the decisions a product must document. Replace it with a policy that matches real data flows before launch."
+      title="Quyền riêng tư"
+      summary="Bản dự thảo mô tả dữ liệu website dùng cho xác nhận truy cập và liên hệ."
     >
       <section>
-        <h2>Data controller</h2>
-        <p>Name the controller, privacy contact, applicable jurisdictions, and effective date.</p>
-      </section>
-      <section>
-        <h2>Data collected</h2>
+        <h2>Xác nhận truy cập</h2>
         <p>
-          List account, product, payment, device, support, moderation, and media data actually
-          processed. Do not claim less than the server and providers collect.
+          Cookie lưu lựa chọn xác nhận 18+ trong 30 ngày. Bạn có thể xóa cookie trong trình duyệt.
         </p>
       </section>
       <section>
-        <h2>Purpose and legal basis</h2>
+        <h2>Lời nhắn</h2>
         <p>
-          Map each data category to a specific purpose, legal basis, retention period, and
-          recipient.
+          Tên hoặc biệt danh, email, mã tài nguyên và lời nhắn được lưu để admin xử lý và phản hồi.
+          Bản sao lời nhắn được chuyển qua hệ thống email. Tránh gửi giấy tờ cá nhân, mật khẩu và
+          thông tin thanh toán.
         </p>
       </section>
       <section>
-        <h2>Providers and transfers</h2>
+        <h2>Chống spam</h2>
         <p>
-          List the production providers for hosting, payments, analytics, monitoring, email, and
-          media. Document international transfers where required.
+          Website có thể dùng Cloudflare Turnstile để kiểm tra biểu mẫu khi chức năng này được bật.
         </p>
       </section>
       <section>
-        <h2>Your choices</h2>
+        <h2>Yêu cầu về dữ liệu</h2>
         <p>
-          Describe access, correction, deletion, objection, consent withdrawal, and complaint
-          routes. Some requests may require server-side identity verification.
+          Dùng{" "}
+          <a href="/contact" className="underline">
+            trang liên hệ
+          </a>{" "}
+          để gửi yêu cầu truy cập, sửa hoặc xóa thông tin đã cung cấp.
         </p>
-        <div className="mt-5">
-          <PrivacySettingsButton />
-        </div>
+      </section>
+      <section>
+        <h2>Thông tin vận hành</h2>
+        <p>
+          Thông tin về đơn vị vận hành và thời hạn lưu dữ liệu sẽ được công bố cùng bản chính thức.
+        </p>
       </section>
     </LegalPage>
   );

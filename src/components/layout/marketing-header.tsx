@@ -1,73 +1,47 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { BrandMark } from "@/components/brand/brand-mark";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
 export function MarketingHeader() {
   return (
-    <header className="safe-top border-line bg-canvas/95 sticky top-0 z-30 border-b backdrop-blur-sm">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex min-h-11 items-center gap-2 font-semibold"
-          aria-label={`${siteConfig.name} home`}
-        >
-          <BrandMark />
-          <span>{siteConfig.name}</span>
+    <header className="safe-top bg-canvas sticky top-0 z-30">
+      <div className="mx-auto flex min-h-18 max-w-[90rem] items-center gap-6 px-5 sm:px-8 lg:px-12">
+        <Link href="/" className="min-h-11 content-center text-lg font-semibold tracking-[-0.03em]">
+          {siteConfig.name}
         </Link>
-        <nav className="ms-auto hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav className="ms-auto hidden items-center gap-7 md:flex" aria-label="Điều hướng chính">
           {siteConfig.navigation.marketing.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-muted hover:bg-subtle hover:text-ink inline-flex min-h-11 items-center rounded-md px-3 text-sm"
+              className="text-muted hover:text-ink py-3 text-sm"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-1 md:ms-2">
-          <ThemeToggle />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/signup">Start building</Link>
-          </Button>
-          <details className="group relative md:hidden">
-            <summary
-              className="text-muted hover:bg-subtle hover:text-ink flex size-11 cursor-pointer list-none items-center justify-center rounded-md"
-              aria-label="Open navigation"
-            >
-              <Menu aria-hidden="true" />
-            </summary>
-            <nav
-              className="border-line bg-raised absolute end-0 top-12 w-56 rounded-md border p-2 shadow-[var(--shadow-high)]"
-              aria-label="Mobile navigation"
-            >
-              {siteConfig.navigation.marketing.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="hover:bg-subtle flex min-h-11 items-center rounded-sm px-3 text-sm"
-                >
-                  {item.label}
-                </Link>
-              ))}
+        <details className="group relative ms-auto md:hidden">
+          <summary
+            className="text-muted flex size-11 cursor-pointer list-none items-center justify-center"
+            aria-label="Mở điều hướng"
+          >
+            <Menu className="size-5" strokeWidth={1.5} aria-hidden="true" />
+          </summary>
+          <nav
+            className="bg-canvas absolute end-0 top-11 grid w-48 py-3 shadow-[0_18px_44px_oklch(0_0_0/0.08)]"
+            aria-label="Điều hướng di động"
+          >
+            {siteConfig.navigation.marketing.map((item) => (
               <Link
-                href="/login"
-                className="hover:bg-subtle flex min-h-11 items-center rounded-sm px-3 text-sm"
+                key={item.href}
+                href={item.href}
+                className="hover:bg-subtle min-h-11 content-center px-5 text-sm"
               >
-                Log in
+                {item.label}
               </Link>
-              <Link
-                href="/signup"
-                className="bg-accent text-accent-ink mt-1 flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold"
-              >
-                Start building
-              </Link>
-            </nav>
-          </details>
-        </div>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
   );

@@ -14,18 +14,18 @@
   --primitive-red: oklch(0.54 0.2 26);
   --primitive-amber: oklch(0.63 0.13 73);
 
-  --canvas: var(--primitive-paper-1);
-  --surface: var(--primitive-paper-0);
+  --canvas: oklch(1 0 0);
+  --surface: oklch(1 0 0);
   --surface-raised: oklch(1 0 0);
-  --surface-subtle: var(--primitive-paper-2);
-  --ink: var(--primitive-ink-0);
-  --ink-muted: var(--primitive-ink-1);
-  --ink-faint: var(--primitive-ink-2);
+  --surface-subtle: oklch(0.965 0 0);
+  --ink: oklch(0.12 0 0);
+  --ink-muted: oklch(0.4 0 0);
+  --ink-faint: oklch(0.58 0 0);
   --line: oklch(0.82 0.018 78);
   --line-strong: oklch(0.63 0.02 72);
-  --accent: var(--primitive-rust);
-  --accent-hover: var(--primitive-rust-strong);
-  --accent-ink: oklch(0.985 0.005 80);
+  --accent: oklch(0.12 0 0);
+  --accent-hover: oklch(0.24 0 0);
+  --accent-ink: oklch(1 0 0);
   --info: var(--primitive-blue);
   --success: var(--primitive-green);
   --warning: var(--primitive-amber);

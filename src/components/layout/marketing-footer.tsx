@@ -1,31 +1,32 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/brand/brand-mark";
+import { siteConfig } from "@/config/site";
 
 export function MarketingFooter() {
   return (
-    <footer className="border-line border-t">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] lg:px-8">
+    <footer className="bg-subtle mt-20">
+      <div className="mx-auto grid max-w-[90rem] gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto] lg:px-12">
         <div>
-          <div className="flex items-center gap-2 font-semibold">
-            <BrandMark /> Web Base
-          </div>
-          <p className="text-muted mt-3 max-w-md text-sm">
-            Frontend structure, not frontend authority. Connect it to a NestJS server before
-            shipping a product.
+          <p className="font-semibold tracking-[-0.02em]">{siteConfig.name}</p>
+          <p className="text-muted mt-2 max-w-xl text-sm">
+            Chỉ đăng preview của người trưởng thành có sự đồng thuận. Không môi giới dịch vụ tình
+            dục, mua bán người hoặc hoạt động trái pháp luật.
           </p>
         </div>
-        <nav className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm" aria-label="Footer navigation">
-          <Link href="/features" className="hover:underline">
-            Features
+        <nav
+          className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm"
+          aria-label="Điều hướng cuối trang"
+        >
+          <Link href="/safety" className="hover:underline">
+            An toàn
           </Link>
           <Link href="/contact" className="hover:underline">
-            Contact
+            Liên hệ
           </Link>
           <Link href="/terms" className="hover:underline">
-            Terms
+            Điều khoản
           </Link>
           <Link href="/privacy" className="hover:underline">
-            Privacy
+            Riêng tư
           </Link>
         </nav>
       </div>

@@ -3,5 +3,5 @@ import { siteConfig } from "@/config/site";
 
 export default getRequestConfig(async () => ({
   locale: siteConfig.locale,
-  messages: (await import(`../../messages/${siteConfig.locale}.json`)).default,
+  messages: (await import("../../messages/en.json")).default,
 }));

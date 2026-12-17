@@ -59,6 +59,13 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   output: "standalone",
+  async redirects() {
+    return [
+      ...["/signup", "/features", "/pricing", "/faq", "/dashboard", "/account/:path*"].map(
+        (source) => ({ source, destination: "/", permanent: false }),
+      ),
+    ];
+  },
   ...(isDevelopment ? { allowedDevOrigins: ["127.0.0.1", "localhost"] } : {}),
   async headers() {
     return [

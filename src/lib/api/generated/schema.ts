@@ -49,6 +49,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminMessagesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/messages/{messageId}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminMessagesController_resolve_v1"];
+        trace?: never;
+    };
     "/admin/overview": {
         parameters: {
             query?: never;
@@ -75,6 +107,102 @@ export interface paths {
         get: operations["AdminController_paymentsList_v1"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/resources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminResourcesController_list_v1"];
+        put?: never;
+        post: operations["AdminResourcesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/resources/{resourceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminResourcesController_detail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminResourcesController_update_v1"];
+        trace?: never;
+    };
+    "/admin/resources/{resourceId}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminResourcesController_archive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/resources/{resourceId}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminResourcesController_upload_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/resources/{resourceId}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AdminResourcesController_removeMedia_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/resources/{resourceId}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminResourcesController_publish_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -785,6 +913,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/resources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicResourcesController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/resources/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicResourcesController_detail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/resources/{code}/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicResourcesController_content_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/me": {
         parameters: {
             query?: never;
@@ -868,6 +1044,9 @@ export interface components {
             status: number;
             title: string;
         };
+        ArchiveResourceDto: {
+            reason: string;
+        };
         AuthSession: {
             /** Format: date-time */
             createdAt: string;
@@ -891,8 +1070,29 @@ export interface components {
             email: string;
             message: string;
             name: string;
+            resourceCode?: string;
             /** @description Required when the server has Turnstile enabled. */
             turnstileToken?: string;
+        };
+        ContactMessagePage: {
+            items: components["schemas"]["ContactMessageView"][];
+            page: number;
+            total: number;
+            totalPages: number;
+        };
+        ContactMessageView: {
+            /** Format: date-time */
+            createdAt: string;
+            email: string;
+            id: string;
+            message: string;
+            name: string;
+            resolutionNote?: string;
+            /** Format: date-time */
+            resolvedAt?: string;
+            resourceCode?: string;
+            /** @enum {string} */
+            status: "pending" | "resolved";
         };
         CreateCheckoutDto: {
             planId: string;
@@ -907,6 +1107,13 @@ export interface components {
             reason: string;
             targetId: string;
             targetType: string;
+        };
+        CreateResourceDto: {
+            /** @enum {string} */
+            category: "portrait" | "editorial" | "lifestyle" | "video";
+            excerpt: string;
+            tags: string[];
+            title: string;
         };
         CsrfToken: {
             csrfToken: string;
@@ -1015,6 +1222,18 @@ export interface components {
             /** @enum {string} */
             provider: "paddle" | "pay2s";
         };
+        PublicResourcePage: {
+            items: components["schemas"]["ResourceView"][];
+            page: number;
+            pageSize: number;
+            total: number;
+            totalPages: number;
+        };
+        PublishResourceDto: {
+            /** @description Attests that every depicted person is 18+, consented, and licensed. */
+            adultConsentConfirmed: boolean;
+            reason: string;
+        };
         ReadNotificationDto: {
             read: boolean;
         };
@@ -1023,10 +1242,37 @@ export interface components {
             password: string;
             token: string;
         };
+        ResolveMessageDto: {
+            note: string;
+        };
         ResolveReportDto: {
             resolution: string;
             /** @enum {string} */
             status: "resolved" | "rejected";
+        };
+        ResourceMediaView: {
+            alt: string;
+            /** @enum {string} */
+            kind: "image" | "video";
+            mediaId: string;
+        };
+        ResourceView: {
+            /** @enum {string} */
+            category: "portrait" | "editorial" | "lifestyle" | "video";
+            code: string;
+            /** Format: date-time */
+            createdAt: string;
+            excerpt: string;
+            id: string;
+            media: components["schemas"]["ResourceMediaView"][];
+            /** Format: date-time */
+            publishedAt?: string;
+            /** @enum {string} */
+            status: "draft" | "published" | "archived";
+            tags: string[];
+            title: string;
+            /** Format: date-time */
+            updatedAt: string;
         };
         Session: {
             activeOrganizationId?: string;
@@ -1058,6 +1304,13 @@ export interface components {
             displayName?: string;
             name?: string;
         };
+        UpdateResourceDto: {
+            /** @enum {string} */
+            category?: "portrait" | "editorial" | "lifestyle" | "video";
+            excerpt?: string;
+            tags?: string[];
+            title?: string;
+        };
         UpdateUserStatusDto: {
             reason: string;
             /** @enum {string} */
@@ -1084,14 +1337,18 @@ export type SchemaAdminOverview = components['schemas']['AdminOverview'];
 export type SchemaAdminUser = components['schemas']['AdminUser'];
 export type SchemaAdminUserPage = components['schemas']['AdminUserPage'];
 export type SchemaApiProblem = components['schemas']['ApiProblem'];
+export type SchemaArchiveResourceDto = components['schemas']['ArchiveResourceDto'];
 export type SchemaAuthSession = components['schemas']['AuthSession'];
 export type SchemaChangePasswordDto = components['schemas']['ChangePasswordDto'];
 export type SchemaCheckoutResult = components['schemas']['CheckoutResult'];
 export type SchemaConsentDto = components['schemas']['ConsentDto'];
 export type SchemaContactDto = components['schemas']['ContactDto'];
+export type SchemaContactMessagePage = components['schemas']['ContactMessagePage'];
+export type SchemaContactMessageView = components['schemas']['ContactMessageView'];
 export type SchemaCreateCheckoutDto = components['schemas']['CreateCheckoutDto'];
 export type SchemaCreateOrganizationDto = components['schemas']['CreateOrganizationDto'];
 export type SchemaCreateReportDto = components['schemas']['CreateReportDto'];
+export type SchemaCreateResourceDto = components['schemas']['CreateResourceDto'];
 export type SchemaCsrfToken = components['schemas']['CsrfToken'];
 export type SchemaDeleteAccountDto = components['schemas']['DeleteAccountDto'];
 export type SchemaEntitlement = components['schemas']['Entitlement'];
@@ -1107,15 +1364,21 @@ export type SchemaPaddleCheckout = components['schemas']['PaddleCheckout'];
 export type SchemaPay2sCheckout = components['schemas']['Pay2sCheckout'];
 export type SchemaPayment = components['schemas']['Payment'];
 export type SchemaPlan = components['schemas']['Plan'];
+export type SchemaPublicResourcePage = components['schemas']['PublicResourcePage'];
+export type SchemaPublishResourceDto = components['schemas']['PublishResourceDto'];
 export type SchemaReadNotificationDto = components['schemas']['ReadNotificationDto'];
 export type SchemaRefreshDto = components['schemas']['RefreshDto'];
 export type SchemaResetPasswordDto = components['schemas']['ResetPasswordDto'];
+export type SchemaResolveMessageDto = components['schemas']['ResolveMessageDto'];
 export type SchemaResolveReportDto = components['schemas']['ResolveReportDto'];
+export type SchemaResourceMediaView = components['schemas']['ResourceMediaView'];
+export type SchemaResourceView = components['schemas']['ResourceView'];
 export type SchemaSession = components['schemas']['Session'];
 export type SchemaSignupDto = components['schemas']['SignupDto'];
 export type SchemaUpdateAccessDto = components['schemas']['UpdateAccessDto'];
 export type SchemaUpdateConfigDto = components['schemas']['UpdateConfigDto'];
 export type SchemaUpdateProfileDto = components['schemas']['UpdateProfileDto'];
+export type SchemaUpdateResourceDto = components['schemas']['UpdateResourceDto'];
 export type SchemaUpdateUserStatusDto = components['schemas']['UpdateUserStatusDto'];
 export type SchemaUser = components['schemas']['User'];
 export type SchemaVerifyEmailDto = components['schemas']['VerifyEmailDto'];
@@ -1193,6 +1456,54 @@ export interface operations {
             };
         };
     };
+    AdminMessagesController_list_v1: {
+        parameters: {
+            query: {
+                page: string;
+                query: string;
+                status: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactMessagePage"];
+                };
+            };
+        };
+    };
+    AdminMessagesController_resolve_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                messageId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveMessageDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactMessageView"];
+                };
+            };
+        };
+    };
     AdminController_overview_v1: {
         parameters: {
             query?: never;
@@ -1228,6 +1539,192 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AdminResourcesController_list_v1: {
+        parameters: {
+            query: {
+                category: string;
+                page: string;
+                query: string;
+                status: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicResourcePage"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateResourceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_detail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateResourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_archive_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArchiveResourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_upload_v1: {
+        parameters: {
+            query: {
+                alt: string;
+            };
+            header?: never;
+            path: {
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    AdminResourcesController_removeMedia_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mediaId: string;
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminResourcesController_publish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resourceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishResourceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
             };
         };
     };
@@ -2225,6 +2722,71 @@ export interface operations {
             query?: never;
             header?: never;
             path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicResourcesController_list_v1: {
+        parameters: {
+            query?: {
+                category?: string;
+                page?: string;
+                query?: string;
+                tag?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicResourcePage"];
+                };
+            };
+        };
+    };
+    PublicResourcesController_detail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceView"];
+                };
+            };
+        };
+    };
+    PublicResourcesController_content_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+                mediaId: string;
+            };
             cookie?: never;
         };
         requestBody?: never;

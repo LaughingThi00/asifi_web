@@ -30,8 +30,27 @@ const publicEnvironmentSchema = z
     googleSiteVerification: optionalString,
     googleAnalyticsId: optionalString,
     sentryDsn: optionalUrl,
+    supportEmail: z.email().default("admin@example.com"),
+    adminContactUrl: optionalUrl,
   })
   .superRefine((value, context) => {
+    if (value.adminContactUrl && URL.canParse(value.adminContactUrl)) {
+      const contact = new URL(value.adminContactUrl);
+      if (contact.protocol !== "https:" || contact.username || contact.password) {
+        context.addIssue({
+          code: "custom",
+          path: ["adminContactUrl"],
+          message: "Use a public HTTPS contact URL.",
+        });
+      }
+    }
+    if (value.appEnvironment === "production" && value.supportEmail === "admin@example.com") {
+      context.addIssue({
+        code: "custom",
+        path: ["supportEmail"],
+        message: "Set the production public admin contact address.",
+      });
+    }
     for (const key of ["appUrl", "apiUrl"] as const) {
       let url: URL;
       try {
@@ -109,6 +128,8 @@ const parsed = publicEnvironmentSchema.safeParse({
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID,
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
+  adminContactUrl: process.env.NEXT_PUBLIC_ADMIN_CONTACT_URL,
 });
 
 if (!parsed.success) {
@@ -147,6 +168,10 @@ export const config = Object.freeze({
   }),
   monitoring: Object.freeze({
     sentryDsn: parsed.data.sentryDsn,
+  }),
+  contact: Object.freeze({
+    supportEmail: parsed.data.supportEmail,
+    adminContactUrl: parsed.data.adminContactUrl,
   }),
 });
 

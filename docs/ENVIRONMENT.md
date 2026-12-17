@@ -1,5 +1,7 @@
 # Environment and Configuration
 
+Set `NEXT_PUBLIC_SUPPORT_EMAIL` to the public admin address and optionally `NEXT_PUBLIC_ADMIN_CONTACT_URL` to a public HTTPS contact page. Set the destination for queued form mail separately with server-side `SUPPORT_EMAIL`. Use the same hostname for web and API in local development.
+
 ## Rules
 
 - `NODE_ENV` uses only `development`, `production`, or `test`.

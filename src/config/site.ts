@@ -3,19 +3,19 @@ import { config } from "@/config/config";
 const canonicalUrl = config.app.url;
 
 export const siteConfig = Object.freeze({
-  name: "Web Base",
-  shortName: "Base",
-  description: "A frontend foundation with clear server boundaries.",
+  name: "Asianature",
+  shortName: "Asianature",
+  description: "Bộ sưu tập hình ảnh và video preview của người mẫu châu Á trưởng thành.",
   domain: new URL(canonicalUrl).hostname,
   canonicalUrl,
-  locale: "en",
-  supportedLocales: ["en"] as const,
+  locale: "vi",
+  supportedLocales: ["vi"] as const,
   title: Object.freeze({
-    default: "Web Base — Frontend foundation",
-    template: "%s | Web Base",
+    default: "Asianature — Bộ sưu tập người mẫu châu Á",
+    template: "%s | Asianature",
   }),
   branding: Object.freeze({
-    placeholder: true,
+    placeholder: false,
     logo: "/icon.svg",
     logoDark: "/icon.svg",
     logoMark: "/icon.svg",
@@ -28,8 +28,8 @@ export const siteConfig = Object.freeze({
     defaultOgImage: "/social/default-og.svg",
   }),
   theme: Object.freeze({
-    light: "#f5f0e7",
-    dark: "#25221e",
+    light: "#ffffff",
+    dark: "#ffffff",
   }),
   social: Object.freeze({
     facebook: undefined,
@@ -38,22 +38,15 @@ export const siteConfig = Object.freeze({
     github: undefined,
   }),
   contact: Object.freeze({
-    supportEmail: "support@example.com",
+    supportEmail: config.contact.supportEmail,
+    directUrl: config.contact.adminContactUrl,
   }),
   navigation: Object.freeze({
     marketing: [
-      { href: "/features", label: "Features" },
-      { href: "/pricing", label: "Pricing" },
-      { href: "/faq", label: "FAQ" },
-      { href: "/contact", label: "Contact" },
+      { href: "/", label: "Bộ sưu tập" },
+      { href: "/safety", label: "An toàn" },
+      { href: "/contact", label: "Liên hệ" },
     ],
-    account: [
-      { href: "/dashboard", label: "Overview" },
-      { href: "/account/profile", label: "Profile" },
-      { href: "/account/security", label: "Security" },
-      { href: "/account/billing", label: "Billing" },
-      { href: "/account/media", label: "Media" },
-      { href: "/account/notifications", label: "Notifications" },
-    ],
+    account: [] as readonly { href: string; label: string }[],
   }),
 });

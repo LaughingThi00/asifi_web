@@ -1,15 +1,7 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl } from "@/lib/seo/metadata";
 
-export const publicRoutes = [
-  "/",
-  "/features",
-  "/pricing",
-  "/faq",
-  "/contact",
-  "/terms",
-  "/privacy",
-];
+export const publicRoutes = ["/", "/safety", "/terms", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicRoutes.map((path) => ({

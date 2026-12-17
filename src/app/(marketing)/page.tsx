@@ -1,149 +1,166 @@
 import Link from "next/link";
-import { ArrowRight, FileCheck2, KeyRound, RadioTower } from "lucide-react";
-import { JsonLd } from "@/components/seo/json-ld";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { cookies } from "next/headers";
+import { AgeGate } from "@/features/legal/age-gate";
+import { ResourcePreview, categoryLabels } from "@/features/resources/resource-media";
+import { createServerApiClient } from "@/lib/api/server";
 
-const boundaries = [
-  {
-    label: "Contract",
-    title: "Generate, do not transcribe",
-    copy: "NestJS OpenAPI produces immutable TypeScript types and a typed fetch client.",
-  },
-  {
-    label: "Session",
-    title: "Cookies stay out of JavaScript",
-    copy: "HttpOnly credentials and in-memory CSRF handling keep browser storage harmless.",
-  },
-  {
-    label: "Authority",
-    title: "Display server decisions",
-    copy: "Plans, permissions, action costs, and payment status remain server-owned.",
-  },
-];
+type SearchParams = {
+  page?: string | string[];
+  query?: string | string[];
+  category?: string | string[];
+  tag?: string | string[];
+};
 
-export default function HomePage() {
+const single = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+export default async function HomePage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  if ((await cookies()).get("asianature_adult")?.value !== "1") return <AgeGate />;
+  const raw = await searchParams;
+  const page = single(raw.page) ?? "1";
+  const query = single(raw.query) ?? "";
+  const category = single(raw.category) ?? "";
+  const tag = single(raw.tag) ?? "";
+  const client = await createServerApiClient();
+  const response = await client
+    .GET("/resources", {
+      params: { query: { page, query, category, tag } },
+    })
+    .catch(() => null);
+  const data = response?.data;
+  const hrefForPage = (nextPage: number) => ({
+    pathname: "/",
+    query: {
+      ...(query ? { query } : {}),
+      ...(category ? { category } : {}),
+      ...(tag ? { tag } : {}),
+      page: nextPage,
+    },
+  });
+
   return (
     <main>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: siteConfig.name,
-          url: siteConfig.canonicalUrl,
-          description: siteConfig.description,
-        }}
-      />
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(19rem,0.85fr)] lg:px-8 lg:py-32">
-        <div>
-          <p className="text-accent font-mono text-xs font-semibold tracking-[0.14em] uppercase">
-            Frontend field manual / v0.1
-          </p>
-          <h1 className="balanced font-display mt-5 max-w-4xl text-[clamp(3rem,8vw,6.8rem)] leading-[0.94] tracking-[-0.045em]">
-            A frontend foundation with clear limits.
-          </h1>
-          <p className="pretty text-muted mt-7 max-w-2xl text-lg leading-relaxed">
-            Build product UI quickly without moving authentication, billing, permissions, or media
-            security into the browser.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild>
-              <Link href="/signup">
-                Open the app <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/features">Inspect the foundation</Link>
-            </Button>
-          </div>
-        </div>
-
-        <aside className="border-ink self-end border-s-2 ps-6" aria-label="Architecture summary">
-          <p className="text-muted font-mono text-xs tracking-[0.12em] uppercase">Request path</p>
-          <ol className="mt-5 space-y-5">
-            {["NestJS OpenAPI", "Generated contract", "Typed fetch", "Server-first UI"].map(
-              (step, index) => (
-                <li key={step} className="grid grid-cols-[2rem_1fr] items-center gap-3">
-                  <span className="text-faint font-mono text-xs">0{index + 1}</span>
-                  <span className="font-semibold">{step}</span>
-                </li>
-              ),
-            )}
-          </ol>
-        </aside>
-      </section>
-
-      <section className="border-line bg-surface border-y" aria-labelledby="boundaries-title">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid gap-5 md:grid-cols-[0.65fr_1.35fr]">
-            <div>
-              <p className="text-accent font-mono text-xs tracking-[0.12em] uppercase">
-                Three boundaries
-              </p>
-              <h2
-                id="boundaries-title"
-                className="balanced font-display mt-3 text-4xl leading-tight sm:text-5xl"
-              >
-                Hard to drift. Easy to adapt.
-              </h2>
-            </div>
-            <div className="divide-line border-line divide-y border-y">
-              {boundaries.map((item, index) => (
-                <article key={item.label} className="grid gap-3 py-6 sm:grid-cols-[3rem_1fr]">
-                  <span className="text-faint font-mono text-xs">0{index + 1}</span>
-                  <div>
-                    <Badge>{item.label}</Badge>
-                    <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-                    <p className="pretty text-muted mt-2 max-w-xl">{item.copy}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
+      <section className="mx-auto max-w-[90rem] px-5 pt-12 pb-10 sm:px-8 sm:pt-18 lg:px-12">
+        <p className="text-muted text-sm">Hình ảnh · Video · Người trưởng thành</p>
+        <h1 className="balanced mt-3 max-w-4xl text-[clamp(2.3rem,9vw,6rem)] leading-[1.04] font-semibold tracking-[-0.055em]">
+          Nét đẹp châu Á,
+          <br />
+          được tuyển chọn.
+        </h1>
+        <p className="text-muted pretty mt-6 max-w-2xl leading-7">
+          Preview được che danh tính. Muốn trao đổi về bản đầy đủ, hãy ghi lại mã tài nguyên và liên
+          hệ trực tiếp với admin.
+        </p>
       </section>
 
       <section
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
-        aria-labelledby="included-title"
+        className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12"
+        aria-labelledby="catalog-title"
       >
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="included-title" className="font-display text-4xl">
-              Ready at the seams
+            <h2 id="catalog-title" className="text-xl font-semibold tracking-[-0.025em]">
+              Bộ sưu tập
             </h2>
-            <p className="pretty text-muted mt-3 max-w-md">
-              Representative flows are functional, while provider and product decisions stay
-              replaceable.
+            <p className="text-muted mt-1 text-sm">
+              {data ? `${data.total} tài nguyên` : "Không thể tải dữ liệu lúc này"}
             </p>
           </div>
-          <div className="grid gap-8 sm:grid-cols-3">
-            {[
-              {
-                icon: KeyRound,
-                title: "Account",
-                copy: "Login, recovery, session management, CSRF, OAuth entry points.",
-              },
-              {
-                icon: RadioTower,
-                title: "Operations",
-                copy: "Admin shell, audit-oriented tables, notifications, health states.",
-              },
-              {
-                icon: FileCheck2,
-                title: "Delivery",
-                copy: "PWA, SEO, monitoring, tests, and project handoff docs.",
-              },
-            ].map(({ icon: Icon, title, copy }) => (
-              <article key={title}>
-                <Icon className="text-accent size-5" strokeWidth={1.8} aria-hidden="true" />
-                <h3 className="mt-4 font-semibold">{title}</h3>
-                <p className="pretty text-muted mt-2 text-sm leading-relaxed">{copy}</p>
-              </article>
+          <form role="search" className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(12rem,22rem)_auto_auto]">
+            <label className="sr-only" htmlFor="resource-query">
+              Tìm theo từ khóa hoặc mã
+            </label>
+            <input
+              id="resource-query"
+              name="query"
+              defaultValue={query}
+              placeholder="Từ khóa hoặc ASN-000001"
+              className="bg-subtle min-h-11 px-4 text-sm outline-none focus-visible:ring-2"
+            />
+            <label className="sr-only" htmlFor="resource-category">
+              Thể loại
+            </label>
+            <select
+              id="resource-category"
+              name="category"
+              defaultValue={category}
+              className="bg-subtle min-h-11 px-4 text-sm outline-none focus-visible:ring-2"
+            >
+              <option value="">Tất cả thể loại</option>
+              {Object.entries(categoryLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <button className="bg-ink text-canvas min-h-11 px-5 text-sm font-semibold active:scale-[0.96]">
+              Tìm
+            </button>
+            {tag ? <input type="hidden" name="tag" value={tag} /> : null}
+          </form>
+        </div>
+
+        {tag ? (
+          <div className="mb-6 flex items-center gap-3 text-sm">
+            <span className="text-muted">Đang lọc:</span>
+            <span>#{tag}</span>
+            <Link
+              href={{
+                pathname: "/",
+                query: { ...(query ? { query } : {}), ...(category ? { category } : {}) },
+              }}
+              className="text-muted underline"
+            >
+              Bỏ lọc
+            </Link>
+          </div>
+        ) : null}
+
+        {!data ? (
+          <p role="status" className="bg-subtle px-5 py-12 text-center text-sm">
+            Chưa tải được bộ sưu tập. Vui lòng thử lại sau.
+          </p>
+        ) : data.items.length ? (
+          <div className="grid grid-cols-1 gap-x-4 gap-y-8 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {data.items.map((resource, index) => (
+              <ResourcePreview key={resource.id} resource={resource} priority={index < 4} />
             ))}
           </div>
-        </div>
+        ) : (
+          <div className="bg-subtle py-20 text-center">
+            <p className="font-semibold">Chưa tìm thấy tài nguyên phù hợp.</p>
+            <Link href="/" className="text-muted mt-2 inline-block text-sm underline">
+              Xem toàn bộ bộ sưu tập
+            </Link>
+          </div>
+        )}
+
+        {data && data.totalPages > 1 ? (
+          <nav className="mt-12 flex items-center justify-between" aria-label="Phân trang">
+            {data.page > 1 ? (
+              <Link
+                href={hrefForPage(data.page - 1)}
+                className="bg-subtle min-h-11 content-center px-5 text-sm"
+              >
+                Trang trước
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-muted text-sm tabular-nums">
+              Trang {data.page} / {data.totalPages}
+            </span>
+            {data.page < data.totalPages ? (
+              <Link
+                href={hrefForPage(data.page + 1)}
+                className="bg-subtle min-h-11 content-center px-5 text-sm"
+              >
+                Trang sau
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        ) : null}
       </section>
     </main>
   );

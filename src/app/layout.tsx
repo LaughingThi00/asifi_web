@@ -4,10 +4,8 @@ import { getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { AppProviders } from "@/components/providers/app-providers";
-import { ThemeScript } from "@/components/theme/theme-script";
 import { config } from "@/config/config";
 import { siteConfig } from "@/config/site";
-import { PwaController } from "@/features/pwa/pwa-controller";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -18,7 +16,6 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: siteConfig.branding.favicon, type: "image/png" },
@@ -34,23 +31,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: siteConfig.theme.light },
-    { media: "(prefers-color-scheme: dark)", color: siteConfig.theme.dark },
-  ],
+  themeColor: siteConfig.theme.light,
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const messages = await getMessages();
   return (
-    <html lang={siteConfig.locale} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
+    <html lang={siteConfig.locale}>
       <body>
         <NextIntlClientProvider messages={messages}>
           <AppProviders>{children}</AppProviders>
-          <PwaController />
           <AnalyticsProvider />
         </NextIntlClientProvider>
       </body>

@@ -2,47 +2,44 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = createPageMetadata({ title: "Terms", path: "/terms" });
+export const metadata: Metadata = createPageMetadata({
+  title: "Điều khoản sử dụng",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <LegalPage
-      title="Terms of service"
-      summary="A project starter, not final legal advice. Replace each section after the product, operator, jurisdiction, and commercial model are known."
+      title="Điều khoản sử dụng"
+      summary="Bản dự thảo. Thông tin đơn vị vận hành và điều khoản áp dụng sẽ được bổ sung trước khi phát hành."
     >
       <section>
-        <h2>Service operator</h2>
+        <h2>Điều kiện truy cập</h2>
+        <p>Bạn phải từ đủ 18 tuổi và tuân thủ pháp luật áp dụng tại nơi truy cập.</p>
+      </section>
+      <section>
+        <h2>Hành vi bị cấm</h2>
         <p>
-          Name the legal operator, contact address, governing jurisdiction, and effective date
-          before launch.
+          Cấm mại dâm, môi giới tình dục, mua bán người, lừa đảo, nội dung không đồng thuận và mọi
+          hành vi trái pháp luật. Xem thêm{" "}
+          <a href="/safety" className="underline">
+            nguyên tắc an toàn
+          </a>
+          .
         </p>
       </section>
       <section>
-        <h2>Accounts and acceptable use</h2>
+        <h2>Liên hệ về tài nguyên</h2>
         <p>
-          Describe account eligibility, credential responsibilities, prohibited conduct, moderation,
-          suspension, and appeal behavior. The server must log any required terms acceptance.
+          Dùng mã tài nguyên để hỏi admin về bản đầy đủ. Website tiếp nhận lời nhắn và không xử lý
+          thanh toán.
         </p>
       </section>
       <section>
-        <h2>Payments and cancellation</h2>
+        <h2>Quyền đối với nội dung</h2>
         <p>
-          State the providers, currencies, taxes, renewal terms, cancellation path, refund policy,
-          and the server-confirmed status that controls access.
-        </p>
-      </section>
-      <section>
-        <h2>Content and media</h2>
-        <p>
-          Explain ownership, licenses, visibility, removal, retention, reporting, and how private
-          media is authorized.
-        </p>
-      </section>
-      <section>
-        <h2>Liability and disputes</h2>
-        <p>
-          Have qualified counsel write the warranty, limitation, indemnity, dispute, and governing
-          law terms for the actual product.
+          Không sử dụng lại preview khi chưa được cấp quyền. Dùng trang liên hệ để báo cáo nội dung
+          hoặc yêu cầu gỡ, kèm mã tài nguyên nếu có.
         </p>
       </section>
     </LegalPage>

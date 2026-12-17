@@ -12,6 +12,10 @@ const paymentApi = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/payments/api", () => paymentApi);
+vi.mock("@/config/features", async (importOriginal) => {
+  const { featureConfig } = await importOriginal<typeof import("@/config/features")>();
+  return { featureConfig: { ...featureConfig, payments: { ...featureConfig.payments, pay2s: true } } };
+});
 
 beforeEach(() => {
   paymentApi.createBillingPortal.mockReset();

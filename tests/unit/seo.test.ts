@@ -20,7 +20,7 @@ describe("SEO helpers", () => {
     expect(metadata.title).toBe("Features");
     expect(metadata.alternates?.canonical).toBe("http://127.0.0.1:3000/features");
     expect(metadata.robots).toEqual({ index: true, follow: true });
-    expect(metadata.openGraph?.title).toBe("Features | Web Base");
+    expect(metadata.openGraph?.title).toBe("Features | Asianature");
     expect((metadata.twitter as { card?: string } | undefined)?.card).toBe("summary_large_image");
   });
 });

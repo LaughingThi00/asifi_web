@@ -92,12 +92,6 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
       <Button type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Logging in…" : "Log in"}
       </Button>
-      <p className="text-muted text-center text-sm">
-        New here?{" "}
-        <Link href="/signup" className="text-ink font-semibold hover:underline">
-          Create an account
-        </Link>
-      </p>
     </form>
   );
 }

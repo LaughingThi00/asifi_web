@@ -12,7 +12,6 @@ export function LegalPage({
   return (
     <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
       <header>
-        <p className="text-accent font-mono text-xs tracking-[0.14em] uppercase">Legal template</p>
         <h1 className="font-display mt-4 text-5xl sm:text-6xl">{title}</h1>
         <p className="pretty text-muted mt-5 text-lg">{summary}</p>
       </header>

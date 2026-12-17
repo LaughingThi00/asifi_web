@@ -6,9 +6,9 @@ import { config } from "@/config/config";
  */
 export const featureConfig = Object.freeze({
   authentication: true,
-  emailVerification: true,
+  emailVerification: false,
   oauth: Object.freeze({
-    google: config.oauth.googleEnabled,
+    google: false,
     facebook: false,
     apple: false,
   }),
@@ -16,17 +16,17 @@ export const featureConfig = Object.freeze({
   twoFactorAuthentication: false,
   organizations: false,
   payments: Object.freeze({
-    paddle: Boolean(config.payments.paddleClientToken),
-    pay2s: true,
+    paddle: false,
+    pay2s: false,
   }),
   media: true,
   notifications: true,
-  pwa: true,
+  pwa: false,
   marketing: Object.freeze({
-    pricing: true,
-    faq: true,
+    pricing: false,
+    faq: false,
     contact: true,
-    blog: false,
+    blog: true,
     changelog: false,
   }),
   security: Object.freeze({

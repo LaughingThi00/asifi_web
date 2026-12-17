@@ -111,6 +111,16 @@ const server = createServer(async (request, response) => {
   }
 
   const path = url.pathname.startsWith("/api/v1") ? url.pathname.slice("/api/v1".length) : "";
+  if (request.method === "GET" && path === "/resources") {
+    sendJson(response, 200, {
+      items: [],
+      page: Number(url.searchParams.get("page") ?? 1),
+      pageSize: 24,
+      total: 0,
+      totalPages: 1,
+    });
+    return;
+  }
 
   try {
     if (request.method === "GET" && path === "/auth/csrf") {

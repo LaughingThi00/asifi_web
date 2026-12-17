@@ -18,7 +18,6 @@ import {
   type Notification,
   type NotificationPage,
 } from "@/features/notifications/notification-realtime";
-import { WebPushControl } from "@/features/notifications/web-push-control";
 import { getBrowserApiClient } from "@/lib/api/client";
 import { errorMessage, unwrapApiResult } from "@/lib/api/errors";
 import { safeInternalPath } from "@/lib/security/urls";
@@ -265,7 +264,6 @@ export function NotificationPreferences() {
           </label>
         ))}
       </div>
-      <WebPushControl />
       {update.isError ? (
         <ErrorState
           compact

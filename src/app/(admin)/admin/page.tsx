@@ -1,97 +1,85 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CircleCheck, Users } from "lucide-react";
+import { ArrowRight, Images, Mail, Users } from "lucide-react";
 import { PageHeading } from "@/components/layout/page-heading";
-import { Badge } from "@/components/ui/badge";
-import { adminModules } from "@/config/admin";
 import { createServerApiClient } from "@/lib/api/server";
 
 export default async function AdminDashboardPage() {
   const client = await createServerApiClient();
-  const overview = await client.GET("/admin/overview").catch(() => null);
-  const data = overview?.data;
+  const [overview, resources, messages] = await Promise.all([
+    client.GET("/admin/overview").catch(() => null),
+    client
+      .GET("/admin/resources", {
+        params: { query: { page: "1", query: "", status: "", category: "" } },
+      })
+      .catch(() => null),
+    client
+      .GET("/admin/messages", { params: { query: { page: "1", query: "", status: "pending" } } })
+      .catch(() => null),
+  ]);
+
   return (
-    <main className="mx-auto max-w-[90rem] px-4 py-7 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-[90rem] px-5 py-8 sm:px-8 lg:px-12">
       <PageHeading
-        eyebrow="Operations"
-        title="Admin dashboard"
-        description="Dense controls for reviewing server-owned state. Every operation remains authorized and audited by NestJS."
+        eyebrow="Vận hành"
+        title="Tổng quan"
+        description="Tài nguyên, yêu cầu liên hệ và trạng thái hệ thống."
       />
-      <section
-        className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-        aria-label="Operational summary"
-      >
-        <AdminMetric
-          label="Active users"
-          value={data ? String(data.activeUsers) : "Unavailable"}
+      <section className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="Tổng quan vận hành">
+        <Metric
+          label="Tài nguyên"
+          value={resources?.data?.total}
+          icon={Images}
+          href="/admin/resources"
+        />
+        <Metric
+          label="Tin nhắn đang chờ"
+          value={messages?.data?.total}
+          icon={Mail}
+          href="/admin/messages?status=pending"
+        />
+        <Metric
+          label="Tài khoản hoạt động"
+          value={overview?.data?.activeUsers}
           icon={Users}
-        />
-        <AdminMetric
-          label="Open reports"
-          value={data ? String(data.openReports) : "Unavailable"}
-          icon={AlertTriangle}
-          warning={Boolean(data?.openReports)}
-        />
-        <AdminMetric
-          label="Failed webhooks"
-          value={data ? String(data.failedWebhooks) : "Unavailable"}
-          icon={AlertTriangle}
-          warning={Boolean(data?.failedWebhooks)}
-        />
-        <AdminMetric
-          label="Integrations"
-          value={data?.integrationHealth ?? "Unavailable"}
-          icon={CircleCheck}
+          href="/admin/users"
         />
       </section>
-      <section className="mt-10" aria-labelledby="modules-title">
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="modules-title" className="text-lg font-semibold">
-            Modules
-          </h2>
-          <Badge>{adminModules.length} available</Badge>
-        </div>
-        <div className="divide-line border-line mt-3 divide-y border-y">
-          {adminModules.map((module) => (
-            <Link
-              key={module.slug}
-              href={`/admin/${module.slug}`}
-              prefetch={false}
-              className="hover:bg-subtle grid min-h-16 grid-cols-[1fr_auto] items-center gap-4 px-2"
-            >
-              <span>
-                <span className="block font-semibold">{module.label}</span>
-                <span className="text-muted mt-1 block text-sm">{module.description}</span>
-              </span>
-              <ArrowRight className="text-faint size-4" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
+      <section className="mt-12 grid gap-3 sm:grid-cols-2">
+        <Link
+          href="/admin/resources/new"
+          className="bg-ink text-canvas flex min-h-20 items-center justify-between px-5 font-semibold"
+        >
+          Tạo tài nguyên mới <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+        <Link
+          href="/admin/messages?status=pending"
+          className="bg-subtle flex min-h-20 items-center justify-between px-5 font-semibold"
+        >
+          Xử lý tin nhắn <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </section>
     </main>
   );
 }
 
-function AdminMetric({
+function Metric({
   label,
   value,
   icon: Icon,
-  warning = false,
+  href,
 }: {
   label: string;
-  value: string;
-  icon: typeof Users;
-  warning?: boolean;
+  value: number | undefined;
+  icon: typeof Images;
+  href: string;
 }) {
   return (
-    <div className="border-line bg-surface border p-4">
+    <Link href={href} className="bg-subtle p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-muted text-sm">{label}</p>
-        <Icon
-          className={warning ? "text-warning size-4" : "text-faint size-4"}
-          aria-hidden="true"
-        />
+        <Icon className="text-faint size-4" strokeWidth={1.5} aria-hidden="true" />
       </div>
-      <p className="mt-3 text-2xl font-semibold capitalize tabular-nums">{value}</p>
-    </div>
+      <p className="mt-4 text-3xl font-semibold tabular-nums">{value ?? "—"}</p>
+    </Link>
   );
 }
